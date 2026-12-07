@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B0B0B">
+<title>Grabe su video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Sistema de diseño de Invicta para páginas de clientes (ver formulario/DISEÑO.md):
+     usted, una cosa por pantalla, letra grande, esquinas rectas, un solo color de acción. */
+  :root {
+    --negro: #0B0B0B;
+    --celeste: #01C2FF;       /* marca, solo sobre negro */
+    --azul: #005A75;          /* acción: 7,7:1 con blanco */
+    --azul-hover: #00465C;
+    --azul-claro: #E6F1F5;
+    --texto: #0B0B0B;
+    --texto-2: #45474A;       /* 9,3:1 */
+    --fondo: #FFFFFF;
+    --gris: #F1F2F3;
+    --borde: #6B6E73;
+    --linea: #D5D8DC;
+    --resaltado: #FFF4C2;
+    --error: #8E1B1B;
+    --foco: #FFDD00;
+    --rojo: #D21F1F;          /* solo «grabando» */
+    --titulos: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --sistema: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 20px; -webkit-text-size-adjust: 100%; }
+  html.grande { font-size: 24px; }
+  body { margin: 0; min-height: 100dvh; background: var(--fondo); color: var(--texto); font-family: var(--sistema); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-family: var(--titulos); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 .8rem; }
+  h1 { font-size: 1.6rem; }
+  p { margin: 0 0 .9rem; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 0; box-shadow: 0 0 0 6px var(--negro); }
+  [hidden] { display: none !important; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; padding: 0 1rem; background: var(--negro); color: #fff; }
+  .logo-img { display: block; height: 20px; width: auto; filter: invert(1); mix-blend-mode: screen; }
+  .btn-letra { min-height: 44px; padding: 0 .7rem; border: 2px solid #fff; border-radius: 0; background: transparent; color: #fff; font-family: var(--titulos); font-weight: 600; font-size: .75rem; cursor: pointer; }
+  .btn-letra[aria-pressed="true"] { background: #fff; color: var(--negro); }
+
+  .ejemplo { margin: 0; padding: .5rem 1rem; background: var(--resaltado); border-bottom: 2px solid var(--negro); font-size: .8rem; }
+
+  main { max-width: 34rem; margin: 0 auto; padding: 1.4rem 1rem 2rem; }
+  .paso-de { display: block; font-size: .9rem; color: var(--texto-2); margin: 0 0 .4rem; }
+  .lista { margin: 0 0 1.2rem; padding: 0; list-style: none; }
+  .lista li { position: relative; padding: .55rem 0 .55rem 1.6rem; border-bottom: 1px solid var(--linea); }
+  .lista li:last-child { border-bottom: 0; }
+  .lista li::before { content: ""; position: absolute; left: .2rem; top: 1.15rem; width: .55rem; height: .55rem; background: var(--azul); }
+  .numerada { margin: 0 0 1.2rem; padding: 0; list-style: none; counter-reset: n; }
+  .numerada li { counter-increment: n; position: relative; padding: .55rem 0 .55rem 2.6rem; min-height: 2.6rem; border-bottom: 1px solid var(--linea); }
+  .numerada li:last-child { border-bottom: 0; }
+  .numerada li::before { content: counter(n); position: absolute; left: 0; top: .5rem; width: 1.8rem; height: 1.8rem; display: flex; align-items: center; justify-content: center; background: var(--negro); color: #fff; font-family: var(--titulos); font-weight: 700; font-size: .9rem; }
+  .nota { padding: .8rem 1rem; background: var(--gris); border-left: 4px solid var(--azul); margin: 0 0 1.2rem; }
+  .nota-quien { padding: .8rem 1rem; background: var(--resaltado); border: 2px solid var(--negro); margin: 0 0 1.2rem; font-weight: 600; }
+
+  .dibujo { display: block; width: 100%; height: auto; margin: .2rem 0 1.2rem; }
+  .dibujo text { font-family: var(--sistema); font-size: 15px; fill: var(--texto); }
+  .dibujo .t-bien { font-weight: 700; fill: var(--azul); }
+  .dibujo .t-mal { font-weight: 700; fill: var(--error); }
+
+  .botones { display: grid; gap: .7rem; margin-top: 1.4rem; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 64px; padding: .6rem 1.2rem; border: 0; border-radius: 0; background: var(--azul); color: #fff; font-family: var(--titulos); font-weight: 700; font-size: 1.05rem; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--azul-hover); }
+  .btn.sec { background: var(--fondo); color: var(--negro); border: 2px solid var(--negro); }
+  .btn.sec:hover { background: var(--gris); }
+  .btn.negro { background: var(--negro); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn-texto { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: var(--azul); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .punto-rec { width: .9rem; height: .9rem; border-radius: 50%; background: var(--rojo); box-shadow: 0 0 0 3px #fff; }
+  .cuadrado { width: .85rem; height: .85rem; background: #fff; }
+
+  .opcion { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1rem; align-items: center; width: 100%; padding: 1rem; margin: 0 0 .9rem; border: 2px solid var(--negro); border-radius: 0; background: var(--fondo); color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+  .opcion:hover { background: var(--azul-claro); }
+  .opcion b { display: block; font-family: var(--titulos); font-size: 1.2rem; line-height: 1.2; margin-bottom: .25rem; }
+  .opcion span { display: block; font-size: .95rem; color: var(--texto-2); line-height: 1.35; }
+  .opcion svg { width: 100%; height: auto; }
+
+  .retomar { padding: 1rem; border: 2px solid var(--azul); background: var(--azul-claro); margin: 0 0 1.4rem; }
+  .retomar p { margin-bottom: .7rem; }
+
+  /* Prueba de cámara */
+  .visor { position: relative; background: #000; overflow: hidden; }
+  .visor video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .espejo { transform: scaleX(-1); }
+  #s-prueba .visor { height: 42dvh; width: calc(42dvh * .75); max-width: 100%; margin: 0 auto 1rem; }
+  .ovalo { position: absolute; left: 50%; top: 46%; width: 54%; aspect-ratio: 3 / 4; transform: translate(-50%, -50%); border: 3px dashed rgba(255,255,255,.85); border-radius: 50%; pointer-events: none; }
+  .controles-prueba { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .controles-prueba li { display: grid; grid-template-columns: 1.8rem 1fr; gap: .6rem; align-items: start; padding: .6rem 0; border-bottom: 1px solid var(--linea); }
+  .controles-prueba li:last-child { border-bottom: 0; }
+  .estado { width: 1.5rem; height: 1.5rem; margin-top: .1rem; display: flex; align-items: center; justify-content: center; border: 2px solid var(--borde); font-weight: 700; font-size: .9rem; line-height: 1; }
+  .estado.ok { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .estado.mal { background: var(--error); border-color: var(--error); color: #fff; }
+  .medidor { height: .7rem; background: var(--gris); border: 1px solid var(--borde); margin-top: .4rem; }
+  .medidor i { display: block; height: 100%; width: 0; background: var(--azul); transition: width .1s linear; }
+  .tecnico { font-size: .75rem; color: var(--texto-2); }
+
+  /* Grabación: sin encabezado, la frase arriba, pegada a la cámara del teléfono */
+  body.modo-grabar header, body.modo-grabar .ejemplo, body.modo-grabar .pie { display: none; }
+  #s-grabar { display: flex; flex-direction: column; height: 100dvh; max-width: 34rem; margin: 0 auto; padding: 0; }
+  #s-grabar[hidden] { display: none; }
+  .frase-caja { padding: calc(.7rem + env(safe-area-inset-top)) 1rem .8rem; border-bottom: 2px solid var(--negro); background: var(--fondo); }
+  .frase-meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; color: var(--texto-2); }
+  .frase { margin: .3rem 0 0; font-weight: 600; font-size: 1.55rem; line-height: 1.3; }
+  .frase-aviso { margin: .4rem 0 0; font-size: .9rem; color: var(--azul); font-weight: 600; }
+  #s-grabar .visor { flex: 1; min-height: 0; }
+  .visor.rec::after { content: ""; position: absolute; inset: 0; border: 6px solid var(--rojo); pointer-events: none; }
+  .marca-rec { position: absolute; top: .6rem; left: .6rem; display: none; align-items: center; gap: .45rem; padding: .25rem .6rem; background: var(--rojo); color: #fff; font-family: var(--titulos); font-weight: 700; font-size: .9rem; }
+  .visor.rec .marca-rec { display: inline-flex; }
+  .cuenta { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.4); color: #fff; font-family: var(--titulos); font-weight: 700; font-size: 7rem; }
+  .cuenta.ver { display: flex; }
+  .controles { display: grid; gap: .6rem; padding: .8rem 1rem calc(.8rem + env(safe-area-inset-bottom)); background: var(--fondo); }
+  .pregunta-toma { margin: 0; font-family: var(--titulos); font-weight: 700; font-size: 1.15rem; }
+  .fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .fila-2 .btn { min-height: 60px; }
+
+  /* Final */
+  .lista-tomas { list-style: none; padding: 0; margin: 0 0 1.2rem; border-top: 1px solid var(--linea); }
+  .lista-tomas li { display: grid; grid-template-columns: 1fr auto; gap: .8rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--linea); font-size: .9rem; }
+  .lista-tomas .falta { color: var(--error); font-weight: 600; }
+  .descargas { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .descargas a { display: flex; align-items: center; min-height: 52px; padding: .4rem .8rem; margin-bottom: .5rem; border: 2px solid var(--negro); color: var(--negro); font-weight: 600; text-decoration: none; }
+
+  .pie { max-width: 34rem; margin: 0 auto; padding: 0 1rem 2rem; }
+  .ayuda { display: flex; align-items: center; justify-content: center; min-height: 56px; border: 2px solid var(--negro); color: var(--negro); font-family: var(--titulos); font-weight: 600; text-decoration: none; }
+
+  #girar { position: fixed; inset: 0; z-index: 99; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; background: var(--negro); color: #fff; text-align: center; font-family: var(--titulos); font-weight: 700; font-size: 1.3rem; }
+  @media (orientation: landscape) and (max-height: 520px) { #girar { display: flex; } }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo-img" src="logo.png" alt="Invicta">
+  <button class="btn-letra" id="btn-letra" type="button" aria-pressed="false">Letra más grande</button>
+</header>
+<p class="ejemplo" id="aviso-ejemplo" hidden>Guion de ejemplo. El de cada cliente se carga con su link.</p>
+
+<!-- 1 · Bienvenida -->
+<main id="s-inicio">
+  <h1 id="saludo">Vamos a grabar su video</h1>
+  <p>Lo usamos en el anuncio de su propiedad. Le lleva unos 20 minutos.</p>
+  <p>Usted solo dice frases cortas que aparecen en la pantalla. Si se equivoca, se graba otra vez. No hay apuro.</p>
+
+  <div class="retomar" id="retomar" hidden>
+    <p id="retomar-texto"></p>
+    <div class="botones" style="margin-top:0">
+      <button class="btn" type="button" id="btn-retomar">Seguir donde quedé</button>
+      <button class="btn-texto" type="button" id="btn-de-cero">Empezar de nuevo</button>
+    </div>
+  </div>
+
+  <h2 style="font-size:1.15rem">Antes de empezar, tenga a mano</h2>
+  <ul class="lista">
+    <li>El teléfono con batería.</li>
+    <li>Un lugar tranquilo, con una ventana.</li>
+    <li>Ropa lisa, sin rayas finas ni dibujos.</li>
+    <li>Si usa anteojos, límpielos.</li>
+  </ul>
+  <div class="botones">
+    <button class="btn" type="button" data-ir="pregunta">Empezar</button>
+  </div>
+</main>
+
+<!-- 2 · La pregunta -->
+<main id="s-pregunta" hidden>
+  <h1>¿Cómo va a grabar?</h1>
+  <p>Elija una opción. Para cada una le mostramos cómo prepararse.</p>
+
+  <button class="opcion" type="button" data-modo="solo">
+    <svg viewBox="0 0 92 92" aria-hidden="true">
+      <circle cx="26" cy="30" r="10" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+      <path d="M26 41 v24 M26 65 h18 v16 M12 50 v31 M12 50 h26" fill="none" stroke="#0B0B0B" stroke-width="3" stroke-linecap="round"/>
+      <rect x="56" y="54" width="26" height="8" fill="none" stroke="#0B0B0B" stroke-width="2.5"/>
+      <rect x="58" y="46" width="22" height="8" fill="none" stroke="#0B0B0B" stroke-width="2.5"/>
+      <rect x="62" y="16" width="14" height="28" rx="2" fill="#E6F1F5" stroke="#005A75" stroke-width="3"/>
+      <path d="M36 28 H60" stroke="#005A75" stroke-width="2" stroke-dasharray="3 3"/>
+      <path d="M50 62 H90" stroke="#0B0B0B" stroke-width="3"/>
+    </svg>
+    <div><b>Me grabo sin ayuda</b><span>Apoyo el teléfono y leo cada frase en la pantalla.</span></div>
+  </button>
+
+  <button class="opcion" type="button" data-modo="ayuda">
+    <svg viewBox="0 0 92 92" aria-hidden="true">
+      <circle cx="18" cy="36" r="9" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+      <path d="M18 46 v20 M18 66 h14 v14 M6 54 v26 M6 54 h22" fill="none" stroke="#0B0B0B" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="76" cy="18" r="9" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+      <path d="M76 28 v32 M76 60 l-7 24 M76 60 l7 24 M76 38 L58 38" fill="none" stroke="#0B0B0B" stroke-width="3" stroke-linecap="round"/>
+      <rect x="48" y="26" width="11" height="22" rx="2" fill="#E6F1F5" stroke="#005A75" stroke-width="3"/>
+      <path d="M27 36 H48" stroke="#005A75" stroke-width="2" stroke-dasharray="3 3"/>
+    </svg>
+    <div><b>Me ayuda otra persona</b><span>Un familiar o amigo sostiene el teléfono y me lee cada frase.</span></div>
+  </button>
+
+  <p class="nota">Si alguien puede ayudarle, es más fácil y el video se ve mejor.</p>
+  <div class="botones"><button class="btn-texto" type="button" data-atras>Volver</button></div>
+</main>
+
+<!-- 3 · Pasos del protocolo (se llenan según la opción) -->
+<main id="s-paso" hidden>
+  <span class="paso-de" id="paso-de"></span>
+  <h1 id="paso-titulo"></h1>
+  <div id="paso-cuerpo"></div>
+  <div class="botones">
+    <button class="btn" type="button" id="paso-siguiente">Siguiente</button>
+    <button class="btn-texto" type="button" data-atras>Volver</button>
+  </div>
+</main>
+
+<!-- 4 · Prueba de cámara -->
+<main id="s-prueba" hidden>
+  <span class="paso-de" id="prueba-de"></span>
+  <h1>Probemos la cámara</h1>
+  <div id="prueba-antes">
+    <p id="prueba-quien">El teléfono le va a preguntar si deja usar la cámara y el micrófono.</p>
+    <p class="nota">Toque <b>«Permitir»</b> las dos veces.</p>
+    <div class="botones"><button class="btn" type="button" id="btn-abrir">Abrir la cámara</button></div>
+  </div>
+  <div id="prueba-despues" hidden>
+    <div class="visor"><video id="v-prueba" playsinline muted autoplay></video><div class="ovalo"></div></div>
+    <ul class="controles-prueba">
+      <li><span class="estado" id="e-cara" aria-hidden="true">1</span><div><b>La cara</b><br><span id="t-cara">Que la cara quede dentro del óvalo.</span></div></li>
+      <li><span class="estado" id="e-luz" aria-hidden="true">2</span><div><b>La luz</b><br><span id="t-luz">Midiendo la luz…</span></div></li>
+      <li><span class="estado" id="e-sonido" aria-hidden="true">3</span><div><b>El sonido</b><br><span id="t-sonido">Diga su nombre en voz alta.</span><div class="medidor"><i id="medidor"></i></div></div></li>
+    </ul>
+    <p class="tecnico" id="tecnico" hidden></p>
+    <div class="botones"><button class="btn" type="button" id="btn-a-grabar">Está todo bien, empezar</button></div>
+  </div>
+  <div class="botones"><button class="btn-texto" type="button" data-atras>Volver</button></div>
+</main>
+
+<!-- 5 · Grabación, frase por frase -->
+<section id="s-grabar" hidden>
+  <div class="frase-caja">
+    <div class="frase-meta"><span id="frase-num"></span><span id="frase-parte"></span></div>
+    <p class="frase" id="frase"></p>
+    <p class="frase-aviso" id="frase-aviso" hidden></p>
+  </div>
+  <div class="visor" id="visor">
+    <video id="v-grabar" playsinline muted autoplay></video>
+    <span class="marca-rec"><span class="punto-rec" style="box-shadow:none;background:#fff"></span>Grabando <span id="reloj">0:00</span></span>
+    <div class="cuenta" id="cuenta" aria-live="assertive"></div>
+  </div>
+  <div class="controles" id="controles">
+    <div id="c-lista">
+      <button class="btn" type="button" id="btn-grabar"><span class="punto-rec"></span>Grabar</button>
+    </div>
+    <div id="c-grabando" hidden>
+      <button class="btn negro" type="button" id="btn-listo"><span class="cuadrado"></span>Listo</button>
+    </div>
+    <div id="c-revisar" hidden>
+      <p class="pregunta-toma">¿Salió bien?</p>
+      <div class="fila-2" style="margin-top:.5rem">
+        <button class="btn sec" type="button" id="btn-otra">Otra vez</button>
+        <button class="btn" type="button" id="btn-si">Sí, seguir</button>
+      </div>
+      <button class="btn-texto" type="button" id="btn-mirar">Mirar cómo salió</button>
+    </div>
+    <button class="btn-texto" type="button" id="btn-pausa">Volver a las instrucciones</button>
+  </div>
+</section>
+
+<!-- 6 · Final -->
+<main id="s-fin" hidden>
+  <h1 id="fin-titulo">Terminó. Muchas gracias.</h1>
+  <p id="fin-resumen"></p>
+  <div class="botones" style="margin-top:0">
+    <button class="btn" type="button" id="btn-faltan" hidden>Grabar lo que falta</button>
+    <button class="btn" type="button" id="btn-mandar">Mandar los videos a Invicta</button>
+  </div>
+  <p class="nota" style="margin-top:1rem" id="fin-como">Se abre la lista de aplicaciones del teléfono. Elija WhatsApp y el chat de Invicta.</p>
+  <div id="fin-descargas" hidden>
+    <h2 style="font-size:1.1rem">Guardar los videos en el teléfono</h2>
+    <p>Toque cada uno para guardarlo. Después mándelos por WhatsApp.</p>
+    <ul class="descargas" id="descargas"></ul>
+  </div>
+  <h2 style="font-size:1.1rem;margin-top:1.6rem">Sus frases</h2>
+  <ul class="lista-tomas" id="lista-tomas"></ul>
+  <p>No cierre esta página hasta que los videos se hayan enviado.</p>
+</main>
+
+<!-- Error de cámara -->
+<main id="s-error" hidden>
+  <h1>No se pudo abrir la cámara</h1>
+  <p id="error-texto">El teléfono no dejó usar la cámara o el micrófono.</p>
+  <h2 style="font-size:1.1rem">Pruebe esto</h2>
+  <ul class="lista">
+    <li>Si abrió el link desde WhatsApp, toque los tres puntos y elija <b>«Abrir en el navegador»</b>.</li>
+    <li>En iPhone: <b>Ajustes › Safari › Cámara</b> y <b>Micrófono</b>: «Permitir».</li>
+    <li>En Android: toque el candado al lado de la dirección, <b>Permisos</b>, y active cámara y micrófono.</li>
+  </ul>
+  <div class="botones">
+    <button class="btn" type="button" id="btn-reintentar">Probar otra vez</button>
+    <button class="btn-texto" type="button" data-atras>Volver</button>
+  </div>
+</main>
+
+<!-- Link sin guion válido -->
+<main id="s-singuion" hidden>
+  <h1>No encontramos su guion</h1>
+  <p>El link parece incompleto. Pídale a Invicta que se lo mande de nuevo.</p>
+</main>
+
+<div class="pie" id="pie" hidden><a class="ayuda" id="ayuda" target="_blank" rel="noopener">¿Necesita ayuda? Escríbanos por WhatsApp</a></div>
+<div id="girar" role="alert">Ponga el teléfono parado<span style="font-weight:600;font-size:1rem">El video se graba vertical.</span></div>
+
+<script>
+'use strict';
+
+/* ───────────── Configuración ───────────── */
+const CONFIG = {
+  // Número de WhatsApp de Invicta para el botón de ayuda (solo dígitos, con código de país). Vacío = sin botón.
+  ayudaWhatsApp: '',
+  // Corte de seguridad por frase, en segundos.
+  maxSegundos: 90,
+};
+
+// Guion de ejemplo. El real de cada cliente va en guiones/<id>.json y se abre con ?g=<id>.
+// Cada frase: parte (comienzo | mensaje | final), texto (15 palabras o menos) y veces (2 en los comienzos).
+const GUION_EJEMPLO = {
+  nombre: 'Roberto',
+  frases: [
+    { parte: 'comienzo', veces: 2, texto: 'Hace cincuenta años que construyo edificios en esta ciudad.' },
+    { parte: 'comienzo', veces: 2, texto: 'Este es el último edificio que voy a hacer, y lo hice como para mí.' },
+    { parte: 'comienzo', veces: 2, texto: 'Si busca dónde poner sus ahorros, escuche esto.' },
+    { parte: 'mensaje', texto: 'Me llamo Roberto, y construyo desde mil novecientos setenta y cinco.' },
+    { parte: 'mensaje', texto: 'Este edificio tiene departamentos de uno y dos ambientes.' },
+    { parte: 'mensaje', texto: 'Lo construimos con los mismos materiales que usé en mi casa.' },
+    { parte: 'mensaje', texto: 'Se puede comprar con un anticipo, y el resto en cuotas.' },
+    { parte: 'final', texto: 'Deje sus datos en el formulario, y lo llamamos hoy mismo.' },
+  ],
+};
+
+const PARTES = { comienzo: 'Comienzo del video', mensaje: 'El mensaje', final: 'El final' };
+
+/* ───────────── Dibujos que explican (no adornan) ───────────── */
+const TRAZO = 'fill="none" stroke="#0B0B0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
+const TEL = 'fill="#E6F1F5" stroke="#005A75" stroke-width="2.5"';
+const RAYO = 'stroke="#B08A00" stroke-width="2" stroke-dasharray="4 4"';
+const VENTANA = (x, y) => `<rect x="${x}" y="${y}" width="30" height="56" fill="#FFF4C2" stroke="#0B0B0B" stroke-width="2.5"/><path d="M${x + 15} ${y} v56 M${x} ${y + 28} h30" stroke="#0B0B0B" stroke-width="2"/>`;
+const SENTADO = (x) => `<circle cx="${x}" cy="52" r="12" ${TRAZO}/><path d="M${x} 64 v34 M${x} 98 h26 v32 M${x - 16} 70 v60 M${x - 16} 102 h30" ${TRAZO}/>`;
+
+const DIBUJOS = {
+  luz: `<svg class="dibujo" viewBox="0 0 330 172" role="img" aria-label="Así sí: la ventana enfrente de la persona. Así no: la ventana detrás.">
+      <g>${SENTADO(34)}<rect x="84" y="62" width="9" height="20" rx="2" ${TEL}/><path d="M80 84 h18" stroke="#0B0B0B" stroke-width="2.5"/>
+        ${VENTANA(118, 26)}<path d="M118 44 L48 48 M118 56 L48 54 M118 68 L48 60" ${RAYO}/>
+        <text x="10" y="150" class="t-bien">✓ Así sí</text><text x="10" y="166">ventana enfrente</text></g>
+      <path d="M165 10 V166" stroke="#D5D8DC" stroke-width="2"/>
+      <g>${VENTANA(178, 26)}${SENTADO(236)}<rect x="286" y="62" width="9" height="20" rx="2" ${TEL}/><path d="M282 84 h18" stroke="#0B0B0B" stroke-width="2.5"/>
+        <path d="M208 44 L223 48 M208 56 L223 54" ${RAYO}/>
+        <text x="178" y="150" class="t-mal">✗ Así no</text><text x="178" y="166">ventana atrás</text></g>
+    </svg>`,
+  altura: `<svg class="dibujo" viewBox="0 0 330 188" role="img" aria-label="El teléfono parado sobre libros, a la altura de los ojos y a un brazo de distancia.">
+      ${SENTADO(60)}
+      <path d="M120 100 H250 M130 100 V130 M240 100 V130 M10 130 H320" ${TRAZO}/>
+      <rect x="160" y="88" width="46" height="12" ${TRAZO}/><rect x="163" y="76" width="40" height="12" ${TRAZO}/><rect x="161" y="64" width="44" height="12" ${TRAZO}/>
+      <rect x="174" y="28" width="18" height="36" rx="3" ${TEL}/><circle cx="183" cy="33" r="2" fill="#005A75"/>
+      <path d="M72 50 H174" stroke="#005A75" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="26" y="20">altura de los ojos</text>
+      <path d="M68 158 H183 M68 152 v12 M183 152 v12" stroke="#0B0B0B" stroke-width="2"/>
+      <text x="66" y="182">un brazo de distancia</text>
+      <text x="212" y="62">libros o caja</text>
+    </svg>`,
+  ayuda: `<svg class="dibujo" viewBox="0 0 330 188" role="img" aria-label="La persona que ayuda, parada a un metro, sostiene el teléfono a la altura de los ojos de quien habla.">
+      ${SENTADO(60)}
+      <circle cx="270" cy="30" r="12" ${TRAZO}/><path d="M270 42 v54 M270 96 l-12 34 M270 96 l12 34 M270 56 L232 52 M270 64 L232 60" ${TRAZO}/>
+      <rect x="214" y="34" width="18" height="36" rx="3" ${TEL}/>
+      <path d="M72 50 H214" stroke="#005A75" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="26" y="20">altura de sus ojos</text>
+      <path d="M10 130 H320" ${TRAZO}/>
+      <path d="M68 158 H223 M68 152 v12 M223 152 v12" stroke="#0B0B0B" stroke-width="2"/>
+      <text x="112" y="182">un metro</text>
+    </svg>`,
+  camarita: `<svg class="dibujo" viewBox="0 0 330 190" role="img" aria-label="La frase aparece arriba de la pantalla, cerca de la cámara. Mire el puntito de la cámara.">
+      <rect x="110" y="8" width="96" height="176" rx="14" fill="#fff" stroke="#0B0B0B" stroke-width="3"/>
+      <circle cx="158" cy="22" r="4" fill="#0B0B0B"/><circle cx="158" cy="22" r="11" fill="none" stroke="#005A75" stroke-width="2.5"/>
+      <rect x="120" y="38" width="76" height="7" fill="#0B0B0B"/><rect x="120" y="50" width="60" height="7" fill="#0B0B0B"/>
+      <rect x="118" y="64" width="80" height="84" fill="#F1F2F3"/>
+      <rect x="120" y="156" width="76" height="18" fill="#005A75"/>
+      <path d="M232 22 H174" stroke="#005A75" stroke-width="2.5"/><path d="M180 16 L172 22 L180 28" fill="none" stroke="#005A75" stroke-width="2.5"/>
+      <text x="236" y="20" class="t-bien">mire acá</text><text x="236" y="38">(cámara)</text>
+      <path d="M102 48 H116" stroke="#0B0B0B" stroke-width="2"/><text x="6" y="44">la frase</text><text x="6" y="58">aparece acá</text>
+      <path d="M102 165 H116" stroke="#0B0B0B" stroke-width="2"/><text x="6" y="169">el botón</text>
+    </svg>`,
+};
+
+/* ───────────── Protocolos: uno por respuesta ───────────── */
+const PROTOCOLOS = {
+  solo: {
+    camara: 'user',
+    pasos: [
+      { titulo: 'Elija dónde grabar', dibujo: 'luz', html: () => `
+        <ul class="lista">
+          <li>Una habitación tranquila. Apague la tele y la radio.</li>
+          <li>Siéntese de frente a una ventana: la luz le tiene que dar en la cara.</li>
+          <li>Nunca con la ventana atrás: la cara se ve oscura.</li>
+          <li>Avise en su casa que va a grabar, así nadie interrumpe.</li>
+        </ul>` },
+      { titulo: 'Apoye el teléfono', dibujo: 'altura', html: () => `
+        <ul class="lista">
+          <li>Parado, no acostado.</li>
+          <li>A la altura de sus ojos: sobre una pila de libros, una caja o un trípode.</li>
+          <li>A un brazo de distancia.</li>
+          <li>Que quede quieto. No lo sostenga con la mano.</li>
+        </ul>` },
+      { titulo: 'Cómo se graba', dibujo: 'camarita', html: () => `
+        <ol class="numerada">
+          <li>La frase aparece arriba, cerca de la cámara. Léala una vez para usted.</li>
+          <li>Toque <b>«Grabar»</b> y espere el 3, 2, 1.</li>
+          <li>Diga la frase mirando el puntito de la cámara, no su cara en la pantalla.</li>
+          <li>Toque <b>«Listo»</b>.</li>
+        </ol>
+        <p class="nota">Si se equivoca, toque <b>«Otra vez»</b>: se graba de nuevo y lo anterior se borra. Hable un poco más despacio que de costumbre, como si le contara a un vecino.</p>` },
+    ],
+  },
+  ayuda: {
+    camara: 'environment',
+    pasos: [
+      { titulo: 'Elija dónde grabar', dibujo: 'luz', quien: true, html: (n) => `
+        <ul class="lista">
+          <li>Una habitación tranquila, con la tele y la radio apagadas.</li>
+          <li>${n.mayus} se sienta de frente a una ventana: la luz le tiene que dar en la cara.</li>
+          <li>Nunca con la ventana atrás: la cara se ve oscura.</li>
+        </ul>` },
+      { titulo: 'Cómo sostener el teléfono', dibujo: 'ayuda', html: (n) => `
+        <ul class="lista">
+          <li>Parado, no acostado, con las dos manos y los codos pegados al cuerpo.</li>
+          <li>A un metro de ${n.min}, a la altura de sus ojos.</li>
+          <li>Si tiene un trípode o un estante a esa altura, mejor: la imagen no se mueve.</li>
+        </ul>
+        <p class="nota">Vamos a usar la cámara de atrás, que filma mejor. La pantalla queda de su lado.</p>` },
+      { titulo: 'Cómo se graba cada frase', html: (n) => `
+        <ol class="numerada">
+          <li>Lea la frase en voz alta para que ${n.min} la escuche.</li>
+          <li>Toque <b>«Grabar»</b> y espere el 3, 2, 1.</li>
+          <li>${n.mayus} dice la frase mirando la cámara del teléfono, no a usted.</li>
+          <li>Toque <b>«Listo»</b>. Si se trabó, toque <b>«Otra vez»</b>.</li>
+        </ol>
+        <p class="nota">No hay apuro: pueden repetir todas las veces que quieran.</p>` },
+    ],
+  },
+};
+
+/* ───────────── Estado ───────────── */
+const $ = (s) => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+let guion = null, guionId = 'ejemplo', clave = '';
+let nombre = '';
+let modo = null;              // 'solo' | 'ayuda'
+let secuencia = [];           // frases expandidas (los comienzos van dos veces)
+let actual = 0;
+const tomas = {};             // índice → { blob, archivo }
+let pendiente = null;         // toma recién grabada, sin aprobar
+let volverAlFinal = false;
+let stream = null, camaraActual = null;
+let recorder = null, partes = [], formato = '';
+let audioCtx = null, analizador = null, bucleMedicion = 0;
+let relojIntervalo = 0, corteSeguridad = 0, wakeLock = null;
+let estadoVista = null;
+let cuentaIntervalo = 0;
+
+/* ───────────── Utilidades ───────────── */
+function slug(s) { return (s || 'cliente').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cliente'; }
+function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function guardarEstado() { try { localStorage.setItem('gg-estado', JSON.stringify({ clave, modo, actual })); } catch (e) {} }
+function leerEstado() { try { return JSON.parse(localStorage.getItem('gg-estado') || 'null'); } catch (e) { return null; } }
+function nombreDe() {
+  const n = nombre.trim();
+  return n ? { min: n, mayus: n } : { min: 'quien habla', mayus: 'Quien habla' };
+}
+
+/* IndexedDB: si el teléfono recarga la página, las frases grabadas no se pierden. */
+const DB = {
+  abrir() { return new Promise((ok, mal) => { const r = indexedDB.open('guia-grabacion', 1); r.onupgradeneeded = () => r.result.createObjectStore('tomas'); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); }); },
+  async poner(k, v) { try { const db = await this.abrir(); await new Promise((ok, mal) => { const t = db.transaction('tomas', 'readwrite'); t.objectStore('tomas').put(v, k); t.oncomplete = ok; t.onerror = () => mal(t.error); }); } catch (e) {} },
+  async todas() { try { const db = await this.abrir(); return await new Promise((ok) => { const out = {}; const t = db.transaction('tomas', 'readonly'); const c = t.objectStore('tomas').openCursor(); c.onsuccess = () => { const cur = c.result; if (cur) { out[cur.key] = cur.value; cur.continue(); } else ok(out); }; c.onerror = () => ok({}); }); } catch (e) { return {}; } },
+  async vaciar() { try { const db = await this.abrir(); await new Promise((ok) => { const t = db.transaction('tomas', 'readwrite'); t.objectStore('tomas').clear(); t.oncomplete = ok; t.onerror = ok; }); } catch (e) {} },
+};
+
+/* ───────────── Navegación (con el botón «atrás» del teléfono) ───────────── */
+const PANTALLAS = ['s-inicio', 's-pregunta', 's-paso', 's-prueba', 's-grabar', 's-fin', 's-error', 's-singuion'];
+const NECESITAN_MODO = ['s-paso', 's-prueba', 's-grabar'];
+
+function flujo() {
+  const p = PROTOCOLOS[modo];
+  return [...p.pasos.map((_, i) => ({ p: 's-paso', i })), { p: 's-prueba' }, { p: 's-grabar' }];
+}
+
+function ir(estado, { reemplazar = false } = {}) {
+  if (reemplazar) history.replaceState(estado, ''); else history.pushState(estado, '');
+  render(estado);
+}
+
+function render(estado) {
+  estadoVista = estado || { p: 's-inicio' };
+  if (NECESITAN_MODO.includes(estadoVista.p) && !modo) { estadoVista = { p: 's-pregunta' }; history.replaceState(estadoVista, ''); }
+  const id = estadoVista.p;
+  cancelarCuenta();
+  PANTALLAS.forEach((s) => { $('#' + s).hidden = s !== id; });
+  document.body.classList.toggle('modo-grabar', id === 's-grabar');
+  $('#pie').hidden = !CONFIG.ayudaWhatsApp || id === 's-grabar';
+  if (id !== 's-prueba' && id !== 's-grabar') { apagarCamara(); }
+  if (id !== 's-prueba') pararMedicion();
+  if (id === 's-paso') pintarPaso(estadoVista.i);
+  if (id === 's-prueba') pintarPrueba();
+  if (id === 's-grabar') entrarAGrabar();
+  if (id === 's-fin') pintarFin();
+  window.scrollTo(0, 0);
+  const h = document.querySelector('#' + id + ' h1');
+  if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+}
+
+window.addEventListener('popstate', (e) => {
+  if (!guion) { history.replaceState({ p: 's-singuion' }, ''); return; }
+  if (recorder && recorder.state === 'recording') detenerGrabacion();
+  render(e.state);
+});
+
+function siguienteEnFlujo() {
+  const f = flujo();
+  const k = f.findIndex((x) => x.p === estadoVista.p && (x.i === undefined || x.i === estadoVista.i));
+  ir(f[Math.min(k + 1, f.length - 1)]);
+}
+
+function numeroDePaso(estado) {
+  const f = flujo();
+  const k = f.findIndex((x) => x.p === estado.p && (x.i === undefined || x.i === estado.i));
+  return `Paso ${k + 1} de ${f.length}`;
+}
+
+/* ───────────── Pantallas ───────────── */
+function pintarPaso(i) {
+  const paso = PROTOCOLOS[modo].pasos[i];
+  const n = nombreDe();
+  $('#paso-de').textContent = numeroDePaso({ p: 's-paso', i });
+  $('#paso-titulo').textContent = paso.titulo;
+  const quien = paso.quien ? `<p class="nota-quien">Esta parte la lee la persona que ayuda a ${n.min}.</p>` : '';
+  $('#paso-cuerpo').innerHTML = quien + (paso.dibujo ? DIBUJOS[paso.dibujo] : '') + paso.html(n);
+}
+
+function pintarPrueba() {
+  $('#prueba-de').textContent = numeroDePaso({ p: 's-prueba' });
+  const yaAbierta = stream && camaraActual === PROTOCOLOS[modo].camara;
+  $('#prueba-antes').hidden = !!yaAbierta;
+  $('#prueba-despues').hidden = !yaAbierta;
+  $('#prueba-quien').textContent = modo === 'ayuda'
+    ? 'El teléfono le va a preguntar si deja usar la cámara y el micrófono.'
+    : 'Su teléfono le va a preguntar si deja usar la cámara y el micrófono.';
+  $('#t-sonido').textContent = modo === 'ayuda' ? `Que ${nombreDe().min} diga su nombre en voz alta.` : 'Diga su nombre en voz alta.';
+  $('#t-cara').textContent = modo === 'ayuda' ? `Que la cara de ${nombreDe().min} quede dentro del óvalo.` : 'Que su cara quede dentro del óvalo.';
+  if (yaAbierta) { conectarVideo($('#v-prueba')); empezarMedicion(); }
+}
+
+/* ───────────── Cámara ───────────── */
+async function abrirCamara() {
+  const camara = PROTOCOLOS[modo].camara;
+  if (stream && camaraActual === camara) return stream;
+  apagarCamara();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('sin-camara');
+  stream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: camara, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+  });
+  camaraActual = camara;
+  pedirPantallaEncendida();
+  return stream;
+}
+
+function apagarCamara() {
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  stream = null; camaraActual = null;
+  ['#v-prueba', '#v-grabar'].forEach((s) => { const v = $(s); v.srcObject = null; });
+  soltarPantallaEncendida();
+}
+
+function conectarVideo(v) {
+  v.removeAttribute('src'); v.controls = false; v.muted = true;
+  v.srcObject = stream;
+  v.classList.toggle('espejo', camaraActual === 'user');
+  v.play().catch(() => {});
+}
+
+async function pedirPantallaEncendida() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function soltarPantallaEncendida() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && stream) pedirPantallaEncendida();
+  if (document.visibilityState === 'hidden' && recorder && recorder.state === 'recording') detenerGrabacion();
+});
+
+$('#btn-abrir').addEventListener('click', async () => {
+  // El audio se habilita dentro del toque (iPhone lo exige).
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
+  $('#btn-abrir').disabled = true; $('#btn-abrir').textContent = 'Abriendo…';
+  try {
+    await abrirCamara();
+    $('#prueba-antes').hidden = true; $('#prueba-despues').hidden = false;
+    conectarVideo($('#v-prueba'));
+    empezarMedicion();
+  } catch (err) {
+    $('#error-texto').textContent = err && err.message === 'sin-camara'
+      ? 'Este navegador no puede usar la cámara. Abra el link en el celular, con Safari o Chrome.'
+      : 'El teléfono no dejó usar la cámara o el micrófono.';
+    ir({ p: 's-error' });
+  } finally {
+    $('#btn-abrir').disabled = false; $('#btn-abrir').textContent = 'Abrir la cámara';
+  }
+});
+
+$('#btn-reintentar').addEventListener('click', () => ir({ p: 's-prueba' }, { reemplazar: true }));
+
+/* Luz y sonido: avisos simples, nunca bloquean. */
+const lienzo = document.createElement('canvas'); lienzo.width = 24; lienzo.height = 32;
+function medirLuz(v) {
+  if (!v.videoWidth) return null;
+  const x = lienzo.getContext('2d', { willReadFrequently: true });
+  x.drawImage(v, 0, 0, 24, 32);
+  const d = x.getImageData(0, 0, 24, 32).data;
+  let c = 0, nc = 0, b = 0, nb = 0;
+  for (let y = 0; y < 32; y++) for (let i = 0; i < 24; i++) {
+    const p = (y * 24 + i) * 4, l = 0.2126 * d[p] + 0.7152 * d[p + 1] + 0.0722 * d[p + 2];
+    if (i >= 7 && i < 17 && y >= 6 && y < 20) { c += l; nc++; } else { b += l; nb++; }
+  }
+  return { centro: c / nc, borde: b / nb };
+}
+
+function marcar(id, estado, texto) {
+  const e = $('#e-' + id); e.className = 'estado' + (estado ? ' ' + estado : '');
+  e.textContent = estado === 'ok' ? '✓' : estado === 'mal' ? '!' : e.dataset.n || e.textContent;
+  if (texto) $('#t-' + id).textContent = texto;
+}
+
+function empezarMedicion() {
+  pararMedicion();
+  const v = $('#v-prueba');
+  let oido = 0, ultimaLuz = 0;
+  const datos = new Float32Array(1024);
+  try {
+    if (audioCtx && stream.getAudioTracks().length) {
+      analizador = audioCtx.createAnalyser(); analizador.fftSize = 1024;
+      audioCtx.createMediaStreamSource(stream).connect(analizador);
+    }
+  } catch (e) { analizador = null; }
+  const t = stream.getVideoTracks()[0];
+  const s = t && t.getSettings ? t.getSettings() : {};
+  if (params.has('tecnico')) { $('#tecnico').hidden = false; $('#tecnico').textContent = `Cámara: ${s.width || '?'}×${s.height || '?'} · ${s.frameRate ? Math.round(s.frameRate) : '?'} fps · formato: ${elegirFormato() || 'no compatible'}`; }
+
+  const bucle = (ahora) => {
+    if (analizador) {
+      analizador.getFloatTimeDomainData(datos);
+      let sum = 0; for (let i = 0; i < datos.length; i++) sum += datos[i] * datos[i];
+      const rms = Math.sqrt(sum / datos.length);
+      $('#medidor').style.width = Math.min(100, rms * 900) + '%';
+      if (rms > 0.03) oido++;
+      if (oido > 20) marcar('sonido', 'ok', 'Se escucha bien.');
+    }
+    if (ahora - ultimaLuz > 600) {
+      ultimaLuz = ahora;
+      const m = medirLuz(v);
+      if (m) {
+        if (m.centro < 55) marcar('luz', 'mal', 'Falta luz. Acérquese a la ventana o prenda una luz de frente.');
+        else if (m.borde - m.centro > 45 && m.borde > 150) marcar('luz', 'mal', 'La luz está atrás. Gire la silla hacia la ventana.');
+        else marcar('luz', 'ok', 'La luz está bien.');
+      }
+    }
+    bucleMedicion = requestAnimationFrame(bucle);
+  };
+  bucleMedicion = requestAnimationFrame(bucle);
+}
+function pararMedicion() { cancelAnimationFrame(bucleMedicion); bucleMedicion = 0; try { if (analizador) analizador.disconnect(); } catch (e) {} analizador = null; }
+
+$('#btn-a-grabar').addEventListener('click', siguienteEnFlujo);
+
+/* ───────────── Grabación ───────────── */
+function elegirFormato() {
+  if (!window.MediaRecorder) return '';
+  const opciones = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  return opciones.find((t) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+}
+
+async function entrarAGrabar() {
+  if (!stream || camaraActual !== PROTOCOLOS[modo].camara) {
+    try { await abrirCamara(); } catch (e) { ir({ p: 's-prueba' }, { reemplazar: true }); return; }
+  }
+  pendiente = null;
+  conectarVideo($('#v-grabar'));
+  if (!(actual >= 0 && actual < secuencia.length)) {
+    const faltante = secuencia.findIndex((_, i) => !tomas[i]);
+    if (faltante === -1) { actual = secuencia.length - 1; volverAlFinal = true; } else actual = faltante;
+  }
+  pintarFrase();
+}
+
+function pintarFrase() {
+  const f = secuencia[actual];
+  $('#frase-num').textContent = `Frase ${actual + 1} de ${secuencia.length}`;
+  $('#frase-parte').textContent = PARTES[f.parte] || '';
+  $('#frase').textContent = f.texto;
+  const aviso = $('#frase-aviso');
+  if (f.de > 1) { aviso.hidden = false; aviso.textContent = f.vez === 1 ? 'Esta frase se graba dos veces.' : 'Segunda vez: la misma frase, de nuevo.'; }
+  else aviso.hidden = true;
+  controles('lista');
+}
+
+function controles(estado) {
+  $('#c-lista').hidden = estado !== 'lista';
+  $('#c-grabando').hidden = estado !== 'grabando';
+  $('#c-revisar').hidden = estado !== 'revisar';
+  $('#btn-pausa').hidden = estado === 'grabando' || estado === 'cuenta';
+}
+
+function cancelarCuenta() {
+  if (cuentaIntervalo) { clearInterval(cuentaIntervalo); cuentaIntervalo = 0; }
+  $('#cuenta').classList.remove('ver');
+}
+
+$('#btn-grabar').addEventListener('click', () => {
+  if (!stream || cuentaIntervalo) return;
+  controles('cuenta');
+  const cuenta = $('#cuenta');
+  let n = 3; cuenta.textContent = n; cuenta.classList.add('ver');
+  cuentaIntervalo = setInterval(() => {
+    n--;
+    if (n > 0) { cuenta.textContent = n; return; }
+    cancelarCuenta();
+    if (estadoVista && estadoVista.p === 's-grabar') empezarGrabacion();
+  }, 1000);
+});
+
+function empezarGrabacion() {
+  formato = elegirFormato();
+  partes = [];
+  try {
+    const op = { videoBitsPerSecond: 8000000, audioBitsPerSecond: 128000 };
+    if (formato) op.mimeType = formato;
+    recorder = new MediaRecorder(stream, op);
+  } catch (e) {
+    try { recorder = new MediaRecorder(stream); } catch (e2) { $('#error-texto').textContent = 'Este teléfono no puede grabar desde la página.'; ir({ p: 's-error' }); return; }
+  }
+  recorder.ondataavailable = (e) => { if (e.data && e.data.size) partes.push(e.data); };
+  recorder.onstop = () => {
+    const tipo = recorder.mimeType || formato || 'video/webm';
+    pendiente = new Blob(partes, { type: tipo.split(';')[0] });
+    $('#visor').classList.remove('rec');
+    controles('revisar');
+  };
+  recorder.start(1000);
+  $('#visor').classList.add('rec');
+  controles('grabando');
+  const inicio = Date.now();
+  $('#reloj').textContent = '0:00';
+  relojIntervalo = setInterval(() => {
+    const s = Math.floor((Date.now() - inicio) / 1000);
+    $('#reloj').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }, 250);
+  corteSeguridad = setTimeout(detenerGrabacion, CONFIG.maxSegundos * 1000);
+}
+
+function detenerGrabacion() {
+  clearInterval(relojIntervalo); clearTimeout(corteSeguridad);
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+}
+$('#btn-listo').addEventListener('click', detenerGrabacion);
+
+function volverAlVivo() {
+  const v = $('#v-grabar');
+  if (v.src) { URL.revokeObjectURL(v.src); }
+  conectarVideo(v);
+}
+
+$('#btn-mirar').addEventListener('click', () => {
+  if (!pendiente) return;
+  const v = $('#v-grabar');
+  v.srcObject = null; v.classList.remove('espejo');
+  v.src = URL.createObjectURL(pendiente); v.muted = false; v.controls = true;
+  v.play().catch(() => {});
+});
+
+$('#btn-otra').addEventListener('click', () => { pendiente = null; volverAlVivo(); controles('lista'); });
+
+$('#btn-si').addEventListener('click', async () => {
+  if (!pendiente) return;
+  const f = secuencia[actual];
+  const ext = pendiente.type.includes('mp4') ? 'mp4' : 'webm';
+  const archivo = `${slug(nombre)}_${String(actual + 1).padStart(2, '0')}_${f.parte}${f.de > 1 ? '-' + f.vez : ''}.${ext}`;
+  tomas[actual] = { blob: pendiente, archivo };
+  DB.poner(`${clave}:${actual}`, tomas[actual]);
+  pendiente = null;
+  volverAlVivo();
+  if (volverAlFinal) { volverAlFinal = false; guardarEstado(); ir({ p: 's-fin' }); return; }
+  const faltante = secuencia.findIndex((_, i) => !tomas[i]);
+  if (faltante === -1) { actual = secuencia.length; guardarEstado(); ir({ p: 's-fin' }); return; }
+  actual = faltante;
+  guardarEstado();
+  pintarFrase();
+});
+
+$('#btn-pausa').addEventListener('click', () => { volverAlFinal = false; history.back(); });
+
+/* ───────────── Final ───────────── */
+function pintarFin() {
+  const hechas = secuencia.filter((_, i) => tomas[i]).length;
+  const faltan = secuencia.length - hechas;
+  $('#fin-titulo').textContent = faltan ? (faltan === 1 ? 'Le falta una frase' : `Le faltan ${faltan} frases`) : 'Terminó. Muchas gracias.';
+  $('#fin-resumen').textContent = faltan
+    ? `Grabó ${hechas} de ${secuencia.length} frases. Puede mandar estas ahora y grabar el resto después.`
+    : `Grabó las ${hechas} frases. Ahora hay que mandárnoslas.`;
+  $('#btn-faltan').hidden = !faltan;
+  $('#btn-mandar').className = faltan ? 'btn sec' : 'btn';
+  const ul = $('#lista-tomas'); ul.innerHTML = '';
+  secuencia.forEach((f, i) => {
+    const li = document.createElement('li');
+    const txt = document.createElement('span');
+    txt.textContent = `${i + 1}. ${f.texto}`;
+    if (!tomas[i]) { txt.classList.add('falta'); txt.textContent += ' (falta)'; }
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn-texto'; b.textContent = tomas[i] ? 'Grabar de nuevo' : 'Grabar';
+    b.addEventListener('click', () => { actual = i; volverAlFinal = true; ir({ p: 's-grabar' }); });
+    li.append(txt, b); ul.append(li);
+  });
+  $('#fin-descargas').hidden = true;
+  $('#fin-como').hidden = false;
+}
+
+function archivos() {
+  return secuencia.map((_, i) => tomas[i]).filter(Boolean).map((t) => new File([t.blob], t.archivo, { type: t.blob.type }));
+}
+
+function mostrarDescargas() {
+  const ul = $('#descargas'); ul.innerHTML = '';
+  archivos().forEach((f) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(f); a.download = f.name; a.textContent = f.name;
+    const li = document.createElement('li'); li.append(a); ul.append(li);
+  });
+  $('#fin-descargas').hidden = false;
+  $('#fin-como').hidden = true;
+}
+
+$('#btn-faltan').addEventListener('click', () => {
+  const i = secuencia.findIndex((_, k) => !tomas[k]);
+  if (i === -1) return;
+  actual = i; volverAlFinal = false; ir({ p: 's-grabar' });
+});
+
+$('#btn-mandar').addEventListener('click', async () => {
+  const files = archivos();
+  if (!files.length) return;
+  try {
+    if (navigator.canShare && navigator.canShare({ files })) {
+      await navigator.share({ files, title: 'Videos para Invicta', text: `Videos de ${nombre || 'cliente'} para el anuncio` });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+  }
+  mostrarDescargas();
+});
+
+/* ───────────── Inicio ───────────── */
+document.querySelectorAll('[data-ir="pregunta"]').forEach((b) => b.addEventListener('click', () => ir({ p: 's-pregunta' })));
+document.querySelectorAll('[data-atras]').forEach((b) => b.addEventListener('click', () => history.back()));
+document.querySelectorAll('[data-modo]').forEach((b) => b.addEventListener('click', () => {
+  if (modo && modo !== b.dataset.modo) apagarCamara();
+  modo = b.dataset.modo; guardarEstado();
+  ir({ p: 's-paso', i: 0 });
+}));
+$('#paso-siguiente').addEventListener('click', siguienteEnFlujo);
+
+$('#btn-letra').addEventListener('click', () => {
+  const on = document.documentElement.classList.toggle('grande');
+  $('#btn-letra').setAttribute('aria-pressed', on);
+  $('#btn-letra').textContent = on ? 'Letra normal' : 'Letra más grande';
+  try { localStorage.setItem('gg-letra', on ? '1' : ''); } catch (e) {}
+});
+
+function guionValido(gn) {
+  return gn && Array.isArray(gn.frases) && gn.frases.length > 0 && gn.frases.every((f) => f && typeof f.texto === 'string' && f.texto.trim());
+}
+
+async function cargarGuion() {
+  if (!params.has('g')) { $('#aviso-ejemplo').hidden = false; return GUION_EJEMPLO; }
+  const g = params.get('g');
+  if (!/^[\w-]+$/.test(g)) return null;
+  try {
+    const r = await fetch(`guiones/${g}.json`, { cache: 'no-store' });
+    if (!r.ok) return null;
+    const gn = await r.json();
+    if (!guionValido(gn)) return null;
+    guionId = g; return gn;
+  } catch (e) { return null; }
+}
+
+(async function arrancar() {
+  try { if (localStorage.getItem('gg-letra')) $('#btn-letra').click(); } catch (e) {}
+  if (CONFIG.ayudaWhatsApp) $('#ayuda').href = `https://wa.me/${CONFIG.ayudaWhatsApp}?text=${encodeURIComponent('Hola, necesito ayuda para grabar mi video.')}`;
+
+  guion = await cargarGuion();
+  if (!guion) {
+    PANTALLAS.forEach((s) => { $('#' + s).hidden = s !== 's-singuion'; });
+    $('#pie').hidden = !CONFIG.ayudaWhatsApp;
+    history.replaceState({ p: 's-singuion' }, '');
+    return;
+  }
+  nombre = params.get('nombre') || guion.nombre || '';
+  secuencia = [];
+  guion.frases.forEach((f) => { const de = f.veces || 1; for (let v = 1; v <= de; v++) secuencia.push({ ...f, vez: v, de }); });
+  clave = guionId + '-' + hash(JSON.stringify(guion.frases));
+  if (nombre) $('#saludo').textContent = `Hola, ${nombre}. Vamos a grabar su video.`;
+
+  // ¿Quedó algo grabado de una visita anterior?
+  const prev = leerEstado();
+  const guardadas = await DB.todas();
+  Object.keys(guardadas).forEach((k) => { const [c, i] = k.split(':'); if (c === clave && guardadas[k] && guardadas[k].blob) tomas[+i] = guardadas[k]; });
+  const hechas = Object.keys(tomas).length;
+  if (prev && prev.clave === clave && prev.modo) {
+    modo = prev.modo;
+    const faltante = secuencia.findIndex((_, i) => !tomas[i]);
+    actual = faltante === -1 ? secuencia.length - 1 : faltante;
+  }
+  if (prev && prev.clave === clave && prev.modo && hechas) {
+    $('#retomar').hidden = false;
+    $('#retomar-texto').textContent = `Ya grabó ${hechas} de ${secuencia.length} frases.`;
+    $('#btn-retomar').addEventListener('click', () => {
+      modo = prev.modo;
+      const faltante = secuencia.findIndex((_, i) => !tomas[i]);
+      if (faltante === -1) { ir({ p: 's-fin' }); return; }
+      actual = faltante; ir({ p: 's-prueba' });
+    });
+    $('#btn-de-cero').addEventListener('click', async () => {
+      await DB.vaciar(); Object.keys(tomas).forEach((k) => delete tomas[k]);
+      actual = 0; $('#retomar').hidden = true; guardarEstado();
+    });
+  } else if (prev && prev.clave !== clave) {
+    DB.vaciar();
+  }
+
+  ['cara', 'luz', 'sonido'].forEach((id, i) => { $('#e-' + id).dataset.n = String(i + 1); });
+  ir({ p: 's-inicio' }, { reemplazar: true });
+})();
+</script>
+</body>
+</html>

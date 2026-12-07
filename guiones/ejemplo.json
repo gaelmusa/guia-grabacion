@@ -1,0 +1,9 @@
+{
+  "nombre": "Roberto",
+  "frases": [
+    { "parte": "comienzo", "veces": 2, "texto": "Hace cincuenta años que construyo edificios en esta ciudad." },
+    { "parte": "comienzo", "veces": 2, "texto": "Este es el último edificio que voy a hacer, y lo hice como para mí." },
+    { "parte": "mensaje", "texto": "Me llamo Roberto, y construyo desde mil novecientos setenta y cinco." },
+    { "parte": "final", "texto": "Deje sus datos en el formulario, y lo llamamos hoy mismo." }
+  ]
+}
