@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0B0B0B">
-<title>Grabe su video</title>
+<title>Grabe su video · Invicta</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Una guía paso a paso para grabar su video desde el celular.">
+<meta property="og:title" content="Grabe su video · Invicta">
+<meta property="og:description" content="Una guía paso a paso para grabar su video desde el celular.">
+<meta property="og:image" content="https://gaelmusa.github.io/guia-grabacion/vista-previa.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
@@ -35,7 +45,7 @@
   * { box-sizing: border-box; }
   html { font-size: 20px; -webkit-text-size-adjust: 100%; }
   html.grande { font-size: 24px; }
-  body { margin: 0; min-height: 100dvh; background: var(--fondo); color: var(--texto); font-family: var(--sistema); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--fondo); color: var(--texto); font-family: var(--sistema); line-height: 1.5; -webkit-font-smoothing: antialiased; }
   h1, h2 { font-family: var(--titulos); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 .8rem; }
   h1 { font-size: 1.6rem; }
   p { margin: 0 0 .9rem; }
@@ -74,6 +84,11 @@
   .btn.sec:hover { background: var(--gris); }
   .btn.negro { background: var(--negro); }
   .btn:disabled { opacity: .45; cursor: default; }
+  .fijo { position: -webkit-sticky; position: sticky; bottom: 0; z-index: 5; margin: 1.4rem -1rem 0; padding: .8rem 1rem calc(.8rem + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 2px solid var(--linea); }
+  .volver-arriba { display: inline-flex; align-items: center; min-height: 44px; margin: -.7rem 0 .1rem; padding: 0; border: 0; background: none; color: var(--azul); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+  .pista { margin: .45rem 0 0; font-size: .9rem; color: var(--texto-2); }
+  .guardada { position: absolute; left: 50%; top: 1rem; transform: translateX(-50%); display: none; padding: .35rem .9rem; background: var(--azul); color: #fff; font-family: var(--titulos); font-weight: 700; white-space: nowrap; }
+  .guardada.ver { display: block; }
   .btn-texto { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: var(--azul); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .punto-rec { width: .9rem; height: .9rem; border-radius: 50%; background: var(--rojo); box-shadow: 0 0 0 3px #fff; }
   .cuadrado { width: .85rem; height: .85rem; background: #fff; }
@@ -91,8 +106,10 @@
   .visor { position: relative; background: #000; overflow: hidden; }
   .visor video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .espejo { transform: scaleX(-1); }
-  #s-prueba .visor { height: 42dvh; width: calc(42dvh * .75); max-width: 100%; margin: 0 auto 1rem; }
-  .ovalo { position: absolute; left: 50%; top: 46%; width: 54%; aspect-ratio: 3 / 4; transform: translate(-50%, -50%); border: 3px dashed rgba(255,255,255,.85); border-radius: 50%; pointer-events: none; }
+  #s-prueba .visor { height: 42vh; height: 42dvh; width: calc(42vh * .75); width: calc(42dvh * .75); max-width: 100%; margin: 0 auto 1rem; }
+  .ovalo { position: absolute; left: 50%; top: 46%; width: 54%; height: 54%; transform: translate(-50%, -50%); border: 3px dashed rgba(255,255,255,.85); border-radius: 50%; pointer-events: none; }
+  @supports (aspect-ratio: 1) { .ovalo { height: auto; aspect-ratio: 3 / 4; } }
+  .visor.rec .ovalo { display: none; }
   .controles-prueba { list-style: none; padding: 0; margin: 0 0 1rem; }
   .controles-prueba li { display: grid; grid-template-columns: 1.8rem 1fr; gap: .6rem; align-items: start; padding: .6rem 0; border-bottom: 1px solid var(--linea); }
   .controles-prueba li:last-child { border-bottom: 0; }
@@ -105,17 +122,17 @@
 
   /* Grabación: sin encabezado, la frase arriba, pegada a la cámara del teléfono */
   body.modo-grabar header, body.modo-grabar .ejemplo, body.modo-grabar .pie { display: none; }
-  #s-grabar { display: flex; flex-direction: column; height: 100dvh; max-width: 34rem; margin: 0 auto; padding: 0; }
+  #s-grabar { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 34rem; margin: 0 auto; padding: 0; }
   #s-grabar[hidden] { display: none; }
   .frase-caja { padding: calc(.7rem + env(safe-area-inset-top)) 1rem .8rem; border-bottom: 2px solid var(--negro); background: var(--fondo); }
   .frase-meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; color: var(--texto-2); }
   .frase { margin: .3rem 0 0; font-weight: 600; font-size: 1.55rem; line-height: 1.3; }
   .frase-aviso { margin: .4rem 0 0; font-size: .9rem; color: var(--azul); font-weight: 600; }
   #s-grabar .visor { flex: 1; min-height: 0; }
-  .visor.rec::after { content: ""; position: absolute; inset: 0; border: 6px solid var(--rojo); pointer-events: none; }
+  .visor.rec::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border: 6px solid var(--rojo); pointer-events: none; }
   .marca-rec { position: absolute; top: .6rem; left: .6rem; display: none; align-items: center; gap: .45rem; padding: .25rem .6rem; background: var(--rojo); color: #fff; font-family: var(--titulos); font-weight: 700; font-size: .9rem; }
   .visor.rec .marca-rec { display: inline-flex; }
-  .cuenta { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.4); color: #fff; font-family: var(--titulos); font-weight: 700; font-size: 7rem; }
+  .cuenta { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.4); color: #fff; font-family: var(--titulos); font-weight: 700; font-size: 7rem; }
   .cuenta.ver { display: flex; }
   .controles { display: grid; gap: .6rem; padding: .8rem 1rem calc(.8rem + env(safe-area-inset-bottom)); background: var(--fondo); }
   .pregunta-toma { margin: 0; font-family: var(--titulos); font-weight: 700; font-size: 1.15rem; }
@@ -132,7 +149,7 @@
   .pie { max-width: 34rem; margin: 0 auto; padding: 0 1rem 2rem; }
   .ayuda { display: flex; align-items: center; justify-content: center; min-height: 56px; border: 2px solid var(--negro); color: var(--negro); font-family: var(--titulos); font-weight: 600; text-decoration: none; }
 
-  #girar { position: fixed; inset: 0; z-index: 99; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; background: var(--negro); color: #fff; text-align: center; font-family: var(--titulos); font-weight: 700; font-size: 1.3rem; }
+  #girar { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 99; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; background: var(--negro); color: #fff; text-align: center; font-family: var(--titulos); font-weight: 700; font-size: 1.3rem; }
   @media (orientation: landscape) and (max-height: 520px) { #girar { display: flex; } }
 </style>
 </head>
@@ -148,30 +165,40 @@
 <main id="s-inicio">
   <h1 id="saludo">Vamos a grabar su video</h1>
   <p>Lo usamos en el anuncio de su propiedad. Le lleva unos 20 minutos.</p>
-  <p>Usted solo dice frases cortas que aparecen en la pantalla. Si se equivoca, se graba otra vez. No hay apuro.</p>
+  <p id="inicio-frases">Usted solo dice frases cortas que aparecen en la pantalla. Si se equivoca, se graba otra vez. No hay apuro.</p>
+  <p class="nota" id="nota-compu" hidden>Este link es para abrir en el celular.</p>
+  <p class="nota" id="nota-sin-grabar" hidden>Este navegador no puede grabar video. Abra el link en Safari (iPhone) o en Chrome (Android). Si igual no anda, avísele a Invicta.</p>
 
   <div class="retomar" id="retomar" hidden>
     <p id="retomar-texto"></p>
-    <div class="botones" style="margin-top:0">
+    <div class="botones" style="margin-top:0" id="retomar-botones">
       <button class="btn" type="button" id="btn-retomar">Seguir donde quedé</button>
       <button class="btn-texto" type="button" id="btn-de-cero">Empezar de nuevo</button>
+    </div>
+    <div id="confirmar-borrar" hidden>
+      <p><b>¿Borrar lo que ya grabó?</b> Se pierden esas frases y hay que grabarlas de nuevo.</p>
+      <div class="fila-2">
+        <button class="btn sec" type="button" id="btn-no-borrar">No</button>
+        <button class="btn" type="button" id="btn-si-borrar">Sí, borrar</button>
+      </div>
     </div>
   </div>
 
   <h2 style="font-size:1.15rem">Antes de empezar, tenga a mano</h2>
   <ul class="lista">
-    <li>El teléfono con batería.</li>
+    <li>El teléfono con batería y en silencio.</li>
     <li>Un lugar tranquilo, con una ventana.</li>
     <li>Ropa lisa, sin rayas finas ni dibujos.</li>
     <li>Si usa anteojos, límpielos.</li>
   </ul>
-  <div class="botones">
+  <div class="botones fijo" id="inicio-acciones">
     <button class="btn" type="button" data-ir="pregunta">Empezar</button>
   </div>
 </main>
 
 <!-- 2 · La pregunta -->
 <main id="s-pregunta" hidden>
+  <button class="volver-arriba" type="button" data-atras>‹ Volver</button>
   <h1>¿Cómo va a grabar?</h1>
   <p>Elija una opción. Para cada una le mostramos cómo prepararse.</p>
 
@@ -201,28 +228,28 @@
   </button>
 
   <p class="nota">Si alguien puede ayudarle, es más fácil y el video se ve mejor.</p>
-  <div class="botones"><button class="btn-texto" type="button" data-atras>Volver</button></div>
 </main>
 
 <!-- 3 · Pasos del protocolo (se llenan según la opción) -->
 <main id="s-paso" hidden>
+  <button class="volver-arriba" type="button" data-atras>‹ Volver</button>
   <span class="paso-de" id="paso-de"></span>
   <h1 id="paso-titulo"></h1>
   <div id="paso-cuerpo"></div>
-  <div class="botones">
+  <div class="botones fijo">
     <button class="btn" type="button" id="paso-siguiente">Siguiente</button>
-    <button class="btn-texto" type="button" data-atras>Volver</button>
   </div>
 </main>
 
 <!-- 4 · Prueba de cámara -->
 <main id="s-prueba" hidden>
+  <button class="volver-arriba" type="button" data-atras>‹ Volver</button>
   <span class="paso-de" id="prueba-de"></span>
   <h1>Probemos la cámara</h1>
   <div id="prueba-antes">
     <p id="prueba-quien">El teléfono le va a preguntar si deja usar la cámara y el micrófono.</p>
-    <p class="nota">Toque <b>«Permitir»</b> las dos veces.</p>
-    <div class="botones"><button class="btn" type="button" id="btn-abrir">Abrir la cámara</button></div>
+    <p class="nota">Toque <b>«Permitir»</b>. Si vuelve a preguntar, otra vez <b>«Permitir»</b>.</p>
+    <div class="botones fijo"><button class="btn" type="button" id="btn-abrir">Abrir la cámara</button></div>
   </div>
   <div id="prueba-despues" hidden>
     <div class="visor"><video id="v-prueba" playsinline muted autoplay></video><div class="ovalo"></div></div>
@@ -232,9 +259,8 @@
       <li><span class="estado" id="e-sonido" aria-hidden="true">3</span><div><b>El sonido</b><br><span id="t-sonido">Diga su nombre en voz alta.</span><div class="medidor"><i id="medidor"></i></div></div></li>
     </ul>
     <p class="tecnico" id="tecnico" hidden></p>
-    <div class="botones"><button class="btn" type="button" id="btn-a-grabar">Está todo bien, empezar</button></div>
+    <div class="botones fijo"><button class="btn" type="button" id="btn-a-grabar">Está todo bien, empezar</button></div>
   </div>
-  <div class="botones"><button class="btn-texto" type="button" data-atras>Volver</button></div>
 </main>
 
 <!-- 5 · Grabación, frase por frase -->
@@ -243,9 +269,12 @@
     <div class="frase-meta"><span id="frase-num"></span><span id="frase-parte"></span></div>
     <p class="frase" id="frase"></p>
     <p class="frase-aviso" id="frase-aviso" hidden></p>
+    <p class="pista" id="pista" hidden></p>
   </div>
   <div class="visor" id="visor">
     <video id="v-grabar" playsinline muted autoplay></video>
+    <div class="ovalo"></div>
+    <div class="guardada" id="guardada" role="status">✓ Guardada</div>
     <span class="marca-rec"><span class="punto-rec" style="box-shadow:none;background:#fff"></span>Grabando <span id="reloj">0:00</span></span>
     <div class="cuenta" id="cuenta" aria-live="assertive"></div>
   </div>
@@ -264,7 +293,7 @@
       </div>
       <button class="btn-texto" type="button" id="btn-mirar">Mirar cómo salió</button>
     </div>
-    <button class="btn-texto" type="button" id="btn-pausa">Volver a las instrucciones</button>
+    <button class="btn-texto" type="button" id="btn-pausa">‹ Volver</button>
   </div>
 </section>
 
@@ -276,6 +305,8 @@
     <button class="btn" type="button" id="btn-faltan" hidden>Grabar lo que falta</button>
     <button class="btn" type="button" id="btn-mandar">Mandar los videos a Invicta</button>
   </div>
+  <p class="nota" style="margin-top:1rem" id="fin-sin-guardar" hidden>Este teléfono no guarda las frases si se cierra la página. Mándelas antes de cerrar.</p>
+  <p class="nota" style="margin-top:1rem" id="fin-enviado" hidden>Si ya los mandó, listo: puede cerrar esta página.</p>
   <p class="nota" style="margin-top:1rem" id="fin-como">Se abre la lista de aplicaciones del teléfono. Elija WhatsApp y el chat de Invicta.</p>
   <div id="fin-descargas" hidden>
     <h2 style="font-size:1.1rem">Guardar los videos en el teléfono</h2>
@@ -289,6 +320,7 @@
 
 <!-- Error de cámara -->
 <main id="s-error" hidden>
+  <button class="volver-arriba" type="button" data-atras>‹ Volver</button>
   <h1>No se pudo abrir la cámara</h1>
   <p id="error-texto">El teléfono no dejó usar la cámara o el micrófono.</p>
   <h2 style="font-size:1.1rem">Pruebe esto</h2>
@@ -297,9 +329,8 @@
     <li>En iPhone: <b>Ajustes › Safari › Cámara</b> y <b>Micrófono</b>: «Permitir».</li>
     <li>En Android: toque el candado al lado de la dirección, <b>Permisos</b>, y active cámara y micrófono.</li>
   </ul>
-  <div class="botones">
+  <div class="botones fijo">
     <button class="btn" type="button" id="btn-reintentar">Probar otra vez</button>
-    <button class="btn-texto" type="button" data-atras>Volver</button>
   </div>
 </main>
 
@@ -402,6 +433,7 @@ const PROTOCOLOS = {
           <li>Una habitación tranquila. Apague la tele y la radio.</li>
           <li>Siéntese de frente a una ventana: la luz le tiene que dar en la cara.</li>
           <li>Nunca con la ventana atrás: la cara se ve oscura.</li>
+          <li>Atrás suyo, algo ordenado: una pared lisa o una biblioteca.</li>
           <li>Avise en su casa que va a grabar, así nadie interrumpe.</li>
         </ul>` },
       { titulo: 'Apoye el teléfono', dibujo: 'altura', html: () => `
@@ -410,13 +442,14 @@ const PROTOCOLOS = {
           <li>A la altura de sus ojos: sobre una pila de libros, una caja o un trípode.</li>
           <li>A un brazo de distancia.</li>
           <li>Que quede quieto. No lo sostenga con la mano.</li>
+          <li>Limpie la cámara con un paño.</li>
         </ul>` },
       { titulo: 'Cómo se graba', dibujo: 'camarita', html: () => `
         <ol class="numerada">
           <li>La frase aparece arriba, cerca de la cámara. Léala una vez para usted.</li>
           <li>Toque <b>«Grabar»</b> y espere el 3, 2, 1.</li>
-          <li>Diga la frase mirando el puntito de la cámara, no su cara en la pantalla.</li>
-          <li>Toque <b>«Listo»</b>.</li>
+          <li>Espere un segundo y diga la frase mirando el puntito de la cámara, no su cara en la pantalla.</li>
+          <li>Quédese quieto un segundo y toque <b>«Listo»</b>.</li>
         </ol>
         <p class="nota">Si se equivoca, toque <b>«Otra vez»</b>: se graba de nuevo y lo anterior se borra. Hable un poco más despacio que de costumbre, como si le contara a un vecino.</p>` },
     ],
@@ -429,22 +462,24 @@ const PROTOCOLOS = {
           <li>Una habitación tranquila, con la tele y la radio apagadas.</li>
           <li>${n.mayus} se sienta de frente a una ventana: la luz le tiene que dar en la cara.</li>
           <li>Nunca con la ventana atrás: la cara se ve oscura.</li>
+          <li>Atrás, algo ordenado: una pared lisa o una biblioteca.</li>
         </ul>` },
       { titulo: 'Cómo sostener el teléfono', dibujo: 'ayuda', html: (n) => `
         <ul class="lista">
           <li>Parado, no acostado, con las dos manos y los codos pegados al cuerpo.</li>
           <li>A un metro de ${n.min}, a la altura de sus ojos.</li>
           <li>Si tiene un trípode o un estante a esa altura, mejor: la imagen no se mueve.</li>
+          <li>Limpie la cámara de atrás con un paño y ponga el teléfono en silencio.</li>
         </ul>
         <p class="nota">Vamos a usar la cámara de atrás, que filma mejor. La pantalla queda de su lado.</p>` },
       { titulo: 'Cómo se graba cada frase', html: (n) => `
         <ol class="numerada">
           <li>Lea la frase en voz alta para que ${n.min} la escuche.</li>
-          <li>Toque <b>«Grabar»</b> y espere el 3, 2, 1.</li>
+          <li>Toque <b>«Grabar»</b>. Cuando termina el 3, 2, 1, hágale una seña con la mano.</li>
           <li>${n.mayus} dice la frase mirando la cámara del teléfono, no a usted.</li>
-          <li>Toque <b>«Listo»</b>. Si se trabó, toque <b>«Otra vez»</b>.</li>
+          <li>Espere un segundo quieto y toque <b>«Listo»</b>. Si se trabó, toque <b>«Otra vez»</b>.</li>
         </ol>
-        <p class="nota">No hay apuro: pueden repetir todas las veces que quieran.</p>` },
+        <p class="nota">Mantenga el teléfono quieto mientras graba. No hay apuro: pueden repetir todas las veces que quieran.</p>` },
     ],
   },
 };
@@ -452,7 +487,7 @@ const PROTOCOLOS = {
 /* ───────────── Estado ───────────── */
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
-let guion = null, guionId = 'ejemplo', clave = '';
+let guion = null, guionId = 'ejemplo';
 let nombre = '';
 let modo = null;              // 'solo' | 'ayuda'
 let secuencia = [];           // frases expandidas (los comienzos van dos veces)
@@ -466,23 +501,56 @@ let audioCtx = null, analizador = null, bucleMedicion = 0;
 let relojIntervalo = 0, corteSeguridad = 0, wakeLock = null;
 let estadoVista = null;
 let cuentaIntervalo = 0;
+let bloqueoHasta = 0;
+let pedidoCamara = 0, abriendo = null, fuenteAudio = null;
+let urlsDescarga = [], loteSiguiente = 0, sinGuardar = false;          // evita que un doble toque apruebe o grabe sin querer
+let guardadaTimer = 0;
 
 /* ───────────── Utilidades ───────────── */
-function slug(s) { return (s || 'cliente').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cliente'; }
+function slug(s) { return (s || 'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cliente'; }
 function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
-function guardarEstado() { try { localStorage.setItem('gg-estado', JSON.stringify({ clave, modo, actual })); } catch (e) {} }
+function guardarEstado() { try { localStorage.setItem('gg-estado', JSON.stringify({ guion: guionId, modo })); } catch (e) {} }
+function esc(t) { return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+// Cada toma se guarda por el texto de su frase: si Invicta corrige otra frase del guion, lo grabado no se pierde.
+function claveToma(i) { const f = secuencia[i]; return `${guionId}:${hash(f.texto)}:${f.vez}`; }
+function primeraFaltante() { return secuencia.findIndex((_, i) => !tomas[i]); }
 function leerEstado() { try { return JSON.parse(localStorage.getItem('gg-estado') || 'null'); } catch (e) { return null; } }
 function nombreDe() {
   const n = nombre.trim();
   return n ? { min: n, mayus: n } : { min: 'quien habla', mayus: 'Quien habla' };
 }
 
-/* IndexedDB: si el teléfono recarga la página, las frases grabadas no se pierden. */
+/* IndexedDB: si el teléfono recarga la página, las frases grabadas no se pierden. Nunca se borra nada sin preguntar. */
+let dbPromesa = null;
 const DB = {
-  abrir() { return new Promise((ok, mal) => { const r = indexedDB.open('guia-grabacion', 1); r.onupgradeneeded = () => r.result.createObjectStore('tomas'); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); }); },
-  async poner(k, v) { try { const db = await this.abrir(); await new Promise((ok, mal) => { const t = db.transaction('tomas', 'readwrite'); t.objectStore('tomas').put(v, k); t.oncomplete = ok; t.onerror = () => mal(t.error); }); } catch (e) {} },
-  async todas() { try { const db = await this.abrir(); return await new Promise((ok) => { const out = {}; const t = db.transaction('tomas', 'readonly'); const c = t.objectStore('tomas').openCursor(); c.onsuccess = () => { const cur = c.result; if (cur) { out[cur.key] = cur.value; cur.continue(); } else ok(out); }; c.onerror = () => ok({}); }); } catch (e) { return {}; } },
-  async vaciar() { try { const db = await this.abrir(); await new Promise((ok) => { const t = db.transaction('tomas', 'readwrite'); t.objectStore('tomas').clear(); t.oncomplete = ok; t.onerror = ok; }); } catch (e) {} },
+  abrir() {
+    if (!dbPromesa) {
+      dbPromesa = new Promise((ok, mal) => { const r = indexedDB.open('guia-grabacion', 1); r.onupgradeneeded = () => r.result.createObjectStore('tomas'); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); })
+        .catch((e) => { dbPromesa = null; throw e; });
+    }
+    return dbPromesa;
+  },
+  async poner(k, v) {
+    try {
+      const db = await this.abrir();
+      await new Promise((ok, mal) => { const t = db.transaction('tomas', 'readwrite'); t.objectStore('tomas').put(v, k); t.oncomplete = ok; t.onerror = () => mal(t.error); t.onabort = () => mal(t.error); });
+      return true;
+    } catch (e) { return false; }
+  },
+  async leer(claves) {
+    const out = {};
+    try {
+      const db = await this.abrir();
+      await new Promise((ok) => { const t = db.transaction('tomas', 'readonly'); const st = t.objectStore('tomas'); claves.forEach((k) => { const r = st.get(k); r.onsuccess = () => { if (r.result && r.result.blob) out[k] = r.result; }; }); t.oncomplete = ok; t.onerror = ok; t.onabort = ok; });
+    } catch (e) {}
+    return out;
+  },
+  async borrar(claves) {
+    try {
+      const db = await this.abrir();
+      await new Promise((ok) => { const t = db.transaction('tomas', 'readwrite'); const st = t.objectStore('tomas'); claves.forEach((k) => st.delete(k)); t.oncomplete = ok; t.onerror = ok; t.onabort = ok; });
+    } catch (e) {}
+  },
 };
 
 /* ───────────── Navegación (con el botón «atrás» del teléfono) ───────────── */
@@ -507,6 +575,7 @@ function render(estado) {
   PANTALLAS.forEach((s) => { $('#' + s).hidden = s !== id; });
   document.body.classList.toggle('modo-grabar', id === 's-grabar');
   $('#pie').hidden = !CONFIG.ayudaWhatsApp || id === 's-grabar';
+  if (id !== 's-grabar') soltarVideo($('#v-grabar'));
   if (id !== 's-prueba' && id !== 's-grabar') { apagarCamara(); }
   if (id !== 's-prueba') pararMedicion();
   if (id === 's-paso') pintarPaso(estadoVista.i);
@@ -539,7 +608,8 @@ function numeroDePaso(estado) {
 /* ───────────── Pantallas ───────────── */
 function pintarPaso(i) {
   const paso = PROTOCOLOS[modo].pasos[i];
-  const n = nombreDe();
+  const crudo = nombreDe();
+  const n = { min: esc(crudo.min), mayus: esc(crudo.mayus) };
   $('#paso-de').textContent = numeroDePaso({ p: 's-paso', i });
   $('#paso-titulo').textContent = paso.titulo;
   const quien = paso.quien ? `<p class="nota-quien">Esta parte la lee la persona que ayuda a ${n.min}.</p>` : '';
@@ -554,63 +624,123 @@ function pintarPrueba() {
   $('#prueba-quien').textContent = modo === 'ayuda'
     ? 'El teléfono le va a preguntar si deja usar la cámara y el micrófono.'
     : 'Su teléfono le va a preguntar si deja usar la cámara y el micrófono.';
-  $('#t-sonido').textContent = modo === 'ayuda' ? `Que ${nombreDe().min} diga su nombre en voz alta.` : 'Diga su nombre en voz alta.';
   $('#t-cara').textContent = modo === 'ayuda' ? `Que la cara de ${nombreDe().min} quede dentro del óvalo.` : 'Que su cara quede dentro del óvalo.';
   if (yaAbierta) { conectarVideo($('#v-prueba')); empezarMedicion(); }
 }
 
+function textoSonido() { return modo === 'ayuda' ? `Que ${nombreDe().min} diga su nombre en voz alta.` : 'Diga su nombre en voz alta.'; }
+
 /* ───────────── Cámara ───────────── */
-async function abrirCamara() {
+function camaraViva() { return !!stream && stream.getTracks().length > 0 && stream.getTracks().every((t) => t.readyState === 'live'); }
+
+function abrirCamara() {
   const camara = PROTOCOLOS[modo].camara;
-  if (stream && camaraActual === camara) return stream;
+  if (camaraViva() && camaraActual === camara) return Promise.resolve(stream);
+  if (abriendo && abriendo.camara === camara) return abriendo.promesa;
   apagarCamara();
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('sin-camara');
-  stream = await navigator.mediaDevices.getUserMedia({
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error('sin-camara'));
+  const pedido = pedidoCamara;
+  const promesa = navigator.mediaDevices.getUserMedia({
     video: { facingMode: camara, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
     audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-  });
-  camaraActual = camara;
-  pedirPantallaEncendida();
-  return stream;
+  }).then((s) => {
+    // Si mientras el teléfono preguntaba la persona se fue de la pantalla, la cámara se cierra enseguida.
+    if (pedido !== pedidoCamara) { s.getTracks().forEach((t) => t.stop()); throw new Error('cancelado'); }
+    stream = s; camaraActual = camara;
+    s.getTracks().forEach((t) => t.addEventListener('ended', () => { if (document.visibilityState === 'visible') recuperarCamara(); }));
+    pedirPantallaEncendida();
+    return s;
+  }).finally(() => { if (abriendo && abriendo.promesa === promesa) abriendo = null; });
+  abriendo = { camara, promesa };
+  return promesa;
 }
 
 function apagarCamara() {
+  pedidoCamara++; abriendo = null;
   if (stream) stream.getTracks().forEach((t) => t.stop());
   stream = null; camaraActual = null;
-  ['#v-prueba', '#v-grabar'].forEach((s) => { const v = $(s); v.srcObject = null; });
+  ['#v-prueba', '#v-grabar'].forEach((s) => { const v = $(s); soltarVideo(v); v.srcObject = null; });
   soltarPantallaEncendida();
 }
 
+// Deja el video sin la toma que se estaba mirando (sin sonido y sin perder memoria).
+function soltarVideo(v) {
+  try { v.pause(); } catch (e) {}
+  const src = v.getAttribute('src');
+  if (src) { URL.revokeObjectURL(src); v.removeAttribute('src'); try { v.load(); } catch (e) {} }
+  v.controls = false; v.muted = true;
+}
+
 function conectarVideo(v) {
-  v.removeAttribute('src'); v.controls = false; v.muted = true;
+  soltarVideo(v);
   v.srcObject = stream;
   v.classList.toggle('espejo', camaraActual === 'user');
   v.play().catch(() => {});
 }
 
-async function pedirPantallaEncendida() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function mostrarErrorCamara(err) {
+  $('#error-texto').textContent = err && err.message === 'sin-camara'
+    ? 'Este navegador no puede usar la cámara. Abra el link en el celular, con Safari o Chrome.'
+    : 'El teléfono no dejó usar la cámara o el micrófono.';
+  ir({ p: 's-error' });
+}
+
+// Si la cámara se cortó (una llamada, otra app que la usó), se vuelve a abrir sin perder lo grabado.
+async function recuperarCamara() {
+  const donde = estadoVista && estadoVista.p;
+  if (donde !== 's-prueba' && donde !== 's-grabar') return;
+  if (recorder && recorder.state === 'recording') detenerGrabacion();
+  cancelarCuenta();
+  apagarCamara();
+  try {
+    await abrirCamara();
+    if (!estadoVista || estadoVista.p !== donde) return;
+    if (donde === 's-prueba') { conectarVideo($('#v-prueba')); empezarMedicion(); }
+    else { conectarVideo($('#v-grabar')); if (!pendiente) controles('lista'); }
+  } catch (e) {
+    if (e && e.message === 'cancelado') return;
+    if (estadoVista && estadoVista.p === donde) mostrarErrorCamara(e);
+  }
+}
+
+async function pedirPantallaEncendida() {
+  try {
+    if (!('wakeLock' in navigator) || wakeLock) return;
+    const w = await navigator.wakeLock.request('screen');
+    if (!stream) { w.release(); return; }
+    wakeLock = w;
+    w.addEventListener('release', () => { if (wakeLock === w) wakeLock = null; });
+  } catch (e) {}
+}
 function soltarPantallaEncendida() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
+
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && stream) pedirPantallaEncendida();
-  if (document.visibilityState === 'hidden' && recorder && recorder.state === 'recording') detenerGrabacion();
+  if (document.visibilityState === 'hidden') {
+    // Una llamada o cambiar de app: se corta la grabación (queda para revisar) y se cancela la cuenta.
+    if (recorder && recorder.state === 'recording') detenerGrabacion();
+    if (cuentaIntervalo) { cancelarCuenta(); if (estadoVista && estadoVista.p === 's-grabar') controles('lista'); }
+    try { $('#v-grabar').pause(); } catch (e) {}
+  } else if (stream) {
+    if (!camaraViva()) recuperarCamara(); else pedirPantallaEncendida();
+  }
 });
 
 $('#btn-abrir').addEventListener('click', async () => {
   // El audio se habilita dentro del toque (iPhone lo exige).
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
-  $('#btn-abrir').disabled = true; $('#btn-abrir').textContent = 'Abriendo…';
+  const btn = $('#btn-abrir');
+  btn.disabled = true; btn.textContent = 'Abriendo…';
   try {
     await abrirCamara();
+    if (!estadoVista || estadoVista.p !== 's-prueba') return;
     $('#prueba-antes').hidden = true; $('#prueba-despues').hidden = false;
     conectarVideo($('#v-prueba'));
     empezarMedicion();
   } catch (err) {
-    $('#error-texto').textContent = err && err.message === 'sin-camara'
-      ? 'Este navegador no puede usar la cámara. Abra el link en el celular, con Safari o Chrome.'
-      : 'El teléfono no dejó usar la cámara o el micrófono.';
-    ir({ p: 's-error' });
+    if (err && err.message === 'cancelado') return;
+    if (estadoVista && estadoVista.p === 's-prueba') mostrarErrorCamara(err);
   } finally {
-    $('#btn-abrir').disabled = false; $('#btn-abrir').textContent = 'Abrir la cámara';
+    btn.disabled = false; btn.textContent = 'Abrir la cámara';
   }
 });
 
@@ -639,42 +769,64 @@ function marcar(id, estado, texto) {
 
 function empezarMedicion() {
   pararMedicion();
+  if (!stream) return;
   const v = $('#v-prueba');
   let oido = 0, ultimaLuz = 0;
-  const datos = new Float32Array(1024);
+  marcar('luz', '', 'Midiendo la luz…');
+  marcar('sonido', '', textoSonido());
+  $('#medidor').style.width = '0%';
+  const datos = new Float32Array(1024), bytes = new Uint8Array(1024);
   try {
     if (audioCtx && stream.getAudioTracks().length) {
       analizador = audioCtx.createAnalyser(); analizador.fftSize = 1024;
-      audioCtx.createMediaStreamSource(stream).connect(analizador);
+      fuenteAudio = audioCtx.createMediaStreamSource(stream);
+      fuenteAudio.connect(analizador);
     }
   } catch (e) { analizador = null; }
   const t = stream.getVideoTracks()[0];
   const s = t && t.getSettings ? t.getSettings() : {};
   if (params.has('tecnico')) { $('#tecnico').hidden = false; $('#tecnico').textContent = `Cámara: ${s.width || '?'}×${s.height || '?'} · ${s.frameRate ? Math.round(s.frameRate) : '?'} fps · formato: ${elegirFormato() || 'no compatible'}`; }
 
-  const bucle = (ahora) => {
-    if (analizador) {
+  const nivel = () => {
+    let sum = 0;
+    if (analizador.getFloatTimeDomainData) {
       analizador.getFloatTimeDomainData(datos);
-      let sum = 0; for (let i = 0; i < datos.length; i++) sum += datos[i] * datos[i];
-      const rms = Math.sqrt(sum / datos.length);
-      $('#medidor').style.width = Math.min(100, rms * 900) + '%';
-      if (rms > 0.03) oido++;
-      if (oido > 20) marcar('sonido', 'ok', 'Se escucha bien.');
+      for (let i = 0; i < datos.length; i++) sum += datos[i] * datos[i];
+    } else {
+      analizador.getByteTimeDomainData(bytes);
+      for (let i = 0; i < bytes.length; i++) { const x = (bytes[i] - 128) / 128; sum += x * x; }
     }
-    if (ahora - ultimaLuz > 600) {
-      ultimaLuz = ahora;
-      const m = medirLuz(v);
-      if (m) {
-        if (m.centro < 55) marcar('luz', 'mal', 'Falta luz. Acérquese a la ventana o prenda una luz de frente.');
-        else if (m.borde - m.centro > 45 && m.borde > 150) marcar('luz', 'mal', 'La luz está atrás. Gire la silla hacia la ventana.');
-        else marcar('luz', 'ok', 'La luz está bien.');
+    return Math.sqrt(sum / 1024);
+  };
+
+  const bucle = (ahora) => {
+    try {
+      if (analizador) {
+        const rms = nivel();
+        $('#medidor').style.width = Math.min(100, rms * 900) + '%';
+        if (rms > 0.03) oido++;
+        if (oido > 20) marcar('sonido', 'ok', 'Se escucha bien.');
       }
-    }
+      if (ahora - ultimaLuz > 600) {
+        ultimaLuz = ahora;
+        const m = medirLuz(v);
+        if (m) {
+          if (m.centro < 55) marcar('luz', 'mal', 'Falta luz. Acérquese a la ventana o prenda una luz de frente.');
+          else if (m.borde - m.centro > 45 && m.borde > 150) marcar('luz', 'mal', 'La luz está atrás. Gire la silla hacia la ventana.');
+          else marcar('luz', 'ok', 'La luz está bien.');
+        }
+      }
+    } catch (e) {}
     bucleMedicion = requestAnimationFrame(bucle);
   };
   bucleMedicion = requestAnimationFrame(bucle);
 }
-function pararMedicion() { cancelAnimationFrame(bucleMedicion); bucleMedicion = 0; try { if (analizador) analizador.disconnect(); } catch (e) {} analizador = null; }
+function pararMedicion() {
+  cancelAnimationFrame(bucleMedicion); bucleMedicion = 0;
+  try { if (fuenteAudio) fuenteAudio.disconnect(); } catch (e) {}
+  try { if (analizador) analizador.disconnect(); } catch (e) {}
+  fuenteAudio = null; analizador = null;
+}
 
 $('#btn-a-grabar').addEventListener('click', siguienteEnFlujo);
 
@@ -686,16 +838,21 @@ function elegirFormato() {
 }
 
 async function entrarAGrabar() {
-  if (!stream || camaraActual !== PROTOCOLOS[modo].camara) {
-    try { await abrirCamara(); } catch (e) { ir({ p: 's-prueba' }, { reemplazar: true }); return; }
-  }
   pendiente = null;
-  conectarVideo($('#v-grabar'));
   if (!(actual >= 0 && actual < secuencia.length)) {
-    const faltante = secuencia.findIndex((_, i) => !tomas[i]);
-    if (faltante === -1) { actual = secuencia.length - 1; volverAlFinal = true; } else actual = faltante;
+    const f = primeraFaltante();
+    if (f === -1) { actual = secuencia.length - 1; volverAlFinal = true; } else actual = f;
   }
   pintarFrase();
+  if (!camaraViva() || camaraActual !== PROTOCOLOS[modo].camara) {
+    try { await abrirCamara(); } catch (e) {
+      if (e && e.message === 'cancelado') return;
+      if (estadoVista && estadoVista.p === 's-grabar') ir({ p: 's-prueba' }, { reemplazar: true });
+      return;
+    }
+    if (!estadoVista || estadoVista.p !== 's-grabar') return;
+  }
+  conectarVideo($('#v-grabar'));
 }
 
 function pintarFrase() {
@@ -706,10 +863,15 @@ function pintarFrase() {
   const aviso = $('#frase-aviso');
   if (f.de > 1) { aviso.hidden = false; aviso.textContent = f.vez === 1 ? 'Esta frase se graba dos veces.' : 'Segunda vez: la misma frase, de nuevo.'; }
   else aviso.hidden = true;
+  $('#pista').textContent = modo === 'ayuda'
+    ? `Léasela en voz alta a ${nombreDe().min}. Toque «Grabar» y, al terminar la cuenta, hágale una seña.`
+    : 'Léala una vez. Toque «Grabar», espere un segundo y dígala mirando la cámara.';
   controles('lista');
 }
 
 function controles(estado) {
+  if (estado === 'lista' || estado === 'revisar') bloqueoHasta = Date.now() + 700;
+  $('#pista').hidden = !(estado === 'lista' && !Object.keys(tomas).length);
   $('#c-lista').hidden = estado !== 'lista';
   $('#c-grabando').hidden = estado !== 'grabando';
   $('#c-revisar').hidden = estado !== 'revisar';
@@ -721,14 +883,26 @@ function cancelarCuenta() {
   $('#cuenta').classList.remove('ver');
 }
 
+function pitido() {
+  try {
+    if (!audioCtx || audioCtx.state !== 'running') return;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+    o.frequency.value = 880; g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.16);
+  } catch (e) {}
+}
+
 $('#btn-grabar').addEventListener('click', () => {
-  if (!stream || cuentaIntervalo) return;
+  if (cuentaIntervalo || Date.now() < bloqueoHasta) return;
+  if (!camaraViva()) { if (!abriendo) recuperarCamara(); return; }
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
   controles('cuenta');
   const cuenta = $('#cuenta');
-  let n = 3; cuenta.textContent = n; cuenta.classList.add('ver');
+  let n = 3; cuenta.textContent = n; cuenta.classList.add('ver'); pitido();
   cuentaIntervalo = setInterval(() => {
     n--;
-    if (n > 0) { cuenta.textContent = n; return; }
+    if (n > 0) { cuenta.textContent = n; pitido(); return; }
     cancelarCuenta();
     if (estadoVista && estadoVista.p === 's-grabar') empezarGrabacion();
   }, 1000);
@@ -738,7 +912,7 @@ function empezarGrabacion() {
   formato = elegirFormato();
   partes = [];
   try {
-    const op = { videoBitsPerSecond: 8000000, audioBitsPerSecond: 128000 };
+    const op = { videoBitsPerSecond: 5000000, audioBitsPerSecond: 128000 };
     if (formato) op.mimeType = formato;
     recorder = new MediaRecorder(stream, op);
   } catch (e) {
@@ -751,7 +925,11 @@ function empezarGrabacion() {
     $('#visor').classList.remove('rec');
     controles('revisar');
   };
-  recorder.start(1000);
+  try { recorder.start(); } catch (e) {
+    recorder = null;
+    recuperarCamara();
+    return;
+  }
   $('#visor').classList.add('rec');
   controles('grabando');
   const inicio = Date.now();
@@ -769,29 +947,31 @@ function detenerGrabacion() {
 }
 $('#btn-listo').addEventListener('click', detenerGrabacion);
 
-function volverAlVivo() {
-  const v = $('#v-grabar');
-  if (v.src) { URL.revokeObjectURL(v.src); }
-  conectarVideo(v);
-}
+function volverAlVivo() { conectarVideo($('#v-grabar')); }
 
 $('#btn-mirar').addEventListener('click', () => {
   if (!pendiente) return;
   const v = $('#v-grabar');
+  soltarVideo(v);
   v.srcObject = null; v.classList.remove('espejo');
   v.src = URL.createObjectURL(pendiente); v.muted = false; v.controls = true;
   v.play().catch(() => {});
 });
 
-$('#btn-otra').addEventListener('click', () => { pendiente = null; volverAlVivo(); controles('lista'); });
+$('#btn-otra').addEventListener('click', () => { if (Date.now() < bloqueoHasta) return; pendiente = null; volverAlVivo(); controles('lista'); });
 
-$('#btn-si').addEventListener('click', async () => {
-  if (!pendiente) return;
+function avisarGuardada() {
+  const g = $('#guardada'); g.classList.add('ver');
+  clearTimeout(guardadaTimer); guardadaTimer = setTimeout(() => g.classList.remove('ver'), 1600);
+}
+
+$('#btn-si').addEventListener('click', () => {
+  if (!pendiente || Date.now() < bloqueoHasta) return;
   const f = secuencia[actual];
   const ext = pendiente.type.includes('mp4') ? 'mp4' : 'webm';
   const archivo = `${slug(nombre)}_${String(actual + 1).padStart(2, '0')}_${f.parte}${f.de > 1 ? '-' + f.vez : ''}.${ext}`;
   tomas[actual] = { blob: pendiente, archivo };
-  DB.poner(`${clave}:${actual}`, tomas[actual]);
+  DB.poner(claveToma(actual), tomas[actual]).then((ok) => { if (!ok) sinGuardar = true; });
   pendiente = null;
   volverAlVivo();
   if (volverAlFinal) { volverAlFinal = false; guardarEstado(); ir({ p: 's-fin' }); return; }
@@ -800,6 +980,7 @@ $('#btn-si').addEventListener('click', async () => {
   actual = faltante;
   guardarEstado();
   pintarFrase();
+  avisarGuardada();
 });
 
 $('#btn-pausa').addEventListener('click', () => { volverAlFinal = false; history.back(); });
@@ -826,18 +1007,47 @@ function pintarFin() {
     li.append(txt, b); ul.append(li);
   });
   $('#fin-descargas').hidden = true;
-  $('#fin-como').hidden = false;
+  $('#fin-enviado').hidden = true;
+  $('#fin-sin-guardar').hidden = !sinGuardar;
+  loteSiguiente = 0;
+  etiquetarEnvio();
+}
+
+function etiquetarEnvio() {
+  const total = lotes().length;
+  const btn = $('#btn-mandar'), como = $('#fin-como');
+  como.hidden = false;
+  if (total <= 1) {
+    btn.textContent = 'Mandar los videos a Invicta';
+    como.textContent = 'Se abre la lista de aplicaciones del teléfono. Elija WhatsApp y el chat de Invicta.';
+  } else {
+    btn.textContent = `Mandar los videos (parte ${loteSiguiente + 1} de ${total})`;
+    como.textContent = `Se mandan en ${total} partes. Toque el botón, elija WhatsApp y el chat de Invicta, y vuelva acá para la parte siguiente.`;
+  }
 }
 
 function archivos() {
   return secuencia.map((_, i) => tomas[i]).filter(Boolean).map((t) => new File([t.blob], t.archivo, { type: t.blob.type }));
 }
 
+// Tandas de hasta 5 videos y 40 MB: más que eso, el teléfono o WhatsApp suelen rechazar el envío.
+function lotes() {
+  const out = []; let lote = [], peso = 0;
+  archivos().forEach((f) => {
+    if (lote.length && (lote.length >= 5 || peso + f.size > 40e6)) { out.push(lote); lote = []; peso = 0; }
+    lote.push(f); peso += f.size;
+  });
+  if (lote.length) out.push(lote);
+  return out;
+}
+
 function mostrarDescargas() {
+  urlsDescarga.forEach((u) => URL.revokeObjectURL(u)); urlsDescarga = [];
   const ul = $('#descargas'); ul.innerHTML = '';
   archivos().forEach((f) => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(f); a.download = f.name; a.textContent = f.name;
+    a.href = URL.createObjectURL(f); urlsDescarga.push(a.href);
+    a.download = f.name; a.textContent = f.name;
     const li = document.createElement('li'); li.append(a); ul.append(li);
   });
   $('#fin-descargas').hidden = false;
@@ -845,17 +1055,27 @@ function mostrarDescargas() {
 }
 
 $('#btn-faltan').addEventListener('click', () => {
-  const i = secuencia.findIndex((_, k) => !tomas[k]);
+  const i = primeraFaltante();
   if (i === -1) return;
   actual = i; volverAlFinal = false; ir({ p: 's-grabar' });
 });
 
 $('#btn-mandar').addEventListener('click', async () => {
-  const files = archivos();
-  if (!files.length) return;
+  const ls = lotes();
+  if (!ls.length) return;
+  const lote = ls[Math.min(loteSiguiente, ls.length - 1)];
   try {
-    if (navigator.canShare && navigator.canShare({ files })) {
-      await navigator.share({ files, title: 'Videos para Invicta', text: `Videos de ${nombre || 'cliente'} para el anuncio` });
+    // Solo los archivos, sin texto: con texto, WhatsApp a veces manda el texto y descarta los videos.
+    if (navigator.canShare && navigator.canShare({ files: lote })) {
+      await navigator.share({ files: lote });
+      loteSiguiente++;
+      if (loteSiguiente >= ls.length) {
+        loteSiguiente = 0;
+        $('#fin-enviado').hidden = false;
+        $('#btn-mandar').textContent = 'Mandar los videos otra vez';
+      } else {
+        etiquetarEnvio();
+      }
       return;
     }
   } catch (e) {
@@ -912,34 +1132,42 @@ async function cargarGuion() {
   nombre = params.get('nombre') || guion.nombre || '';
   secuencia = [];
   guion.frases.forEach((f) => { const de = f.veces || 1; for (let v = 1; v <= de; v++) secuencia.push({ ...f, vez: v, de }); });
-  clave = guionId + '-' + hash(JSON.stringify(guion.frases));
   if (nombre) $('#saludo').textContent = `Hola, ${nombre}. Vamos a grabar su video.`;
+  $('#inicio-frases').textContent = `Usted solo dice ${secuencia.length} frases cortas, una por vez, que aparecen en la pantalla. Si se equivoca, se graba otra vez. No hay apuro.`;
+  try { $('#nota-compu').hidden = !(window.matchMedia('(pointer: fine)').matches && !('ontouchstart' in window)); } catch (e) {}
+
+  // Sin grabación en el navegador (iPhone anterior a iOS 14.3, o un link sin HTTPS): avisar antes de empezar.
+  if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $('#nota-sin-grabar').hidden = false;
+    $('#nota-compu').hidden = true;
+  }
 
   // ¿Quedó algo grabado de una visita anterior?
   const prev = leerEstado();
-  const guardadas = await DB.todas();
-  Object.keys(guardadas).forEach((k) => { const [c, i] = k.split(':'); if (c === clave && guardadas[k] && guardadas[k].blob) tomas[+i] = guardadas[k]; });
+  if (prev && prev.guion === guionId && PROTOCOLOS[prev.modo]) modo = prev.modo;
+  const claves = secuencia.map((_, i) => claveToma(i));
+  const guardadas = await DB.leer(claves);
+  claves.forEach((k, i) => { if (guardadas[k]) tomas[i] = guardadas[k]; });
   const hechas = Object.keys(tomas).length;
-  if (prev && prev.clave === clave && prev.modo) {
-    modo = prev.modo;
-    const faltante = secuencia.findIndex((_, i) => !tomas[i]);
-    actual = faltante === -1 ? secuencia.length - 1 : faltante;
-  }
-  if (prev && prev.clave === clave && prev.modo && hechas) {
+  actual = Math.max(0, primeraFaltante());
+  if (hechas) {
     $('#retomar').hidden = false;
+    $('#inicio-acciones').hidden = true;   // un solo botón principal: «Seguir donde quedé»
     $('#retomar-texto').textContent = `Ya grabó ${hechas} de ${secuencia.length} frases.`;
     $('#btn-retomar').addEventListener('click', () => {
-      modo = prev.modo;
-      const faltante = secuencia.findIndex((_, i) => !tomas[i]);
-      if (faltante === -1) { ir({ p: 's-fin' }); return; }
-      actual = faltante; ir({ p: 's-prueba' });
+      const f = primeraFaltante();
+      if (f === -1) { ir({ p: 's-fin' }); return; }
+      actual = f;
+      ir(modo ? { p: 's-prueba' } : { p: 's-pregunta' });
     });
-    $('#btn-de-cero').addEventListener('click', async () => {
-      await DB.vaciar(); Object.keys(tomas).forEach((k) => delete tomas[k]);
-      actual = 0; $('#retomar').hidden = true; guardarEstado();
+    $('#btn-de-cero').addEventListener('click', () => { $('#retomar-botones').hidden = true; $('#confirmar-borrar').hidden = false; });
+    $('#btn-no-borrar').addEventListener('click', () => { $('#confirmar-borrar').hidden = true; $('#retomar-botones').hidden = false; });
+    $('#btn-si-borrar').addEventListener('click', async () => {
+      await DB.borrar(claves);
+      Object.keys(tomas).forEach((k) => delete tomas[k]);
+      actual = 0;
+      $('#retomar').hidden = true; $('#inicio-acciones').hidden = false;
     });
-  } else if (prev && prev.clave !== clave) {
-    DB.vaciar();
   }
 
   ['cara', 'luz', 'sonido'].forEach((id, i) => { $('#e-' + id).dataset.n = String(i + 1); });
