@@ -352,6 +352,12 @@ const CONFIG = {
   ayudaWhatsApp: '',
   // Corte de seguridad por frase, en segundos.
   maxSegundos: 90,
+  // Calidad del video (bits por segundo). 5 Mbps en 1080p: buena para el anuncio y archivos livianos para WhatsApp.
+  videoBps: 5000000,
+  // Cuántos videos se comparten por vez. Chrome en Android parece limitar a unos 10 archivos y 50 MB por envío
+  // (sin verificar en un teléfono): se deja margen.
+  tandaArchivos: 8,
+  tandaMB: 45,
 };
 
 // Guion de ejemplo. El real de cada cliente va en guiones/<id>.json y se abre con ?g=<id>.
@@ -771,7 +777,7 @@ function empezarMedicion() {
   pararMedicion();
   if (!stream) return;
   const v = $('#v-prueba');
-  let oido = 0, ultimaLuz = 0;
+  let oidoMs = 0, ultimaLuz = 0, ultimoCuadro = 0;
   marcar('luz', '', 'Midiendo la luz…');
   marcar('sonido', '', textoSonido());
   $('#medidor').style.width = '0%';
@@ -801,11 +807,14 @@ function empezarMedicion() {
 
   const bucle = (ahora) => {
     try {
+      const dt = ultimoCuadro ? Math.min(ahora - ultimoCuadro, 250) : 0;
+      ultimoCuadro = ahora;
       if (analizador) {
         const rms = nivel();
         $('#medidor').style.width = Math.min(100, rms * 900) + '%';
-        if (rms > 0.03) oido++;
-        if (oido > 20) marcar('sonido', 'ok', 'Se escucha bien.');
+        // Por tiempo, no por cuadros: anda igual en un teléfono lento.
+        if (rms > 0.03) oidoMs += dt;
+        if (oidoMs > 350) marcar('sonido', 'ok', 'Se escucha bien.');
       }
       if (ahora - ultimaLuz > 600) {
         ultimaLuz = ahora;
@@ -912,7 +921,7 @@ function empezarGrabacion() {
   formato = elegirFormato();
   partes = [];
   try {
-    const op = { videoBitsPerSecond: 5000000, audioBitsPerSecond: 128000 };
+    const op = { videoBitsPerSecond: CONFIG.videoBps, audioBitsPerSecond: 128000 };
     if (formato) op.mimeType = formato;
     recorder = new MediaRecorder(stream, op);
   } catch (e) {
@@ -1030,11 +1039,11 @@ function archivos() {
   return secuencia.map((_, i) => tomas[i]).filter(Boolean).map((t) => new File([t.blob], t.archivo, { type: t.blob.type }));
 }
 
-// Tandas de hasta 5 videos y 40 MB: más que eso, el teléfono o WhatsApp suelen rechazar el envío.
+// Envío en tandas (ver CONFIG.tandaArchivos y CONFIG.tandaMB).
 function lotes() {
   const out = []; let lote = [], peso = 0;
   archivos().forEach((f) => {
-    if (lote.length && (lote.length >= 5 || peso + f.size > 40e6)) { out.push(lote); lote = []; peso = 0; }
+    if (lote.length && (lote.length >= CONFIG.tandaArchivos || peso + f.size > CONFIG.tandaMB * 1e6)) { out.push(lote); lote = []; peso = 0; }
     lote.push(f); peso += f.size;
   });
   if (lote.length) out.push(lote);
@@ -1065,13 +1074,14 @@ $('#btn-mandar').addEventListener('click', async () => {
   if (!ls.length) return;
   const lote = ls[Math.min(loteSiguiente, ls.length - 1)];
   try {
-    // Solo los archivos, sin texto: con texto, WhatsApp a veces manda el texto y descarta los videos.
+    // Solo los archivos, sin texto: hay reportes de que WhatsApp descarta los videos si también va un texto (sin verificar).
     if (navigator.canShare && navigator.canShare({ files: lote })) {
       await navigator.share({ files: lote });
       loteSiguiente++;
       if (loteSiguiente >= ls.length) {
         loteSiguiente = 0;
         $('#fin-enviado').hidden = false;
+        $('#fin-como').hidden = true;
         $('#btn-mandar').textContent = 'Mandar los videos otra vez';
       } else {
         etiquetarEnvio();
@@ -1140,6 +1150,7 @@ async function cargarGuion() {
   if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     $('#nota-sin-grabar').hidden = false;
     $('#nota-compu').hidden = true;
+    $('#inicio-acciones').hidden = true;   // no tiene sentido hacer los pasos si no va a poder grabar
   }
 
   // ¿Quedó algo grabado de una visita anterior?
